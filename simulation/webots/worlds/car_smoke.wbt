@@ -1,0 +1,623 @@
+#VRML_SIM R2025a utf8
+# 本项目自包含的最小验收场景（非 D500/非真实麦轮模型）。
+# 不引用任何 EXTERNPROTO 或网络资源；仅使用 Webots 内置节点。
+# 场地 2.4 m x 2.4 m，机器人做有限步数直行/转向，由 Supervisor 控制器导出真实传感器采样。
+
+WorldInfo {
+  info [
+    "car project minimal Webots smoke world"
+    "2.4 m square arena, simplified four-wheel skid-steer robot"
+    "front camera faces +X toward a visual QR-like placeholder (NOT decoded)"
+    "downward camera is mounted on a supervisor-moved Transform arm"
+    "Lidar is a generic planar 2D placeholder, not a Leishen D500 model"
+    "InertialUnit is a generic heading sensor, not a calibrated HWT101"
+  ]
+  title "car_smoke"
+  basicTimeStep 32
+  coordinateSystem "ENU"
+  lineScale 0.2
+}
+
+Viewpoint {
+  orientation -0.32 -0.18 0.93 0.95
+  position 2.3 2.5 2.1
+}
+
+Background {
+  skyColor [
+    0.55 0.72 0.9
+  ]
+}
+
+DirectionalLight {
+  ambientIntensity 0.45
+  color 1 1 1
+  direction -0.35 -0.5 -1
+  intensity 1.1
+}
+
+DEF FLOOR Solid {
+  translation 0 0 -0.01
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.42 0.45 0.4
+        roughness 0.95
+        metalness 0
+      }
+      geometry Box {
+        size 2.4 2.4 0.02
+      }
+    }
+  ]
+  name "arena floor"
+  boundingObject Box {
+    size 2.4 2.4 0.02
+  }
+}
+
+DEF WALL_NORTH Solid {
+  translation 0 1.225 0.15
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.75 0.75 0.72
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 2.5 0.05 0.3
+      }
+    }
+  ]
+  name "north wall"
+  boundingObject Box {
+    size 2.5 0.05 0.3
+  }
+}
+
+DEF WALL_SOUTH Solid {
+  translation 0 -1.225 0.15
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.75 0.75 0.72
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 2.5 0.05 0.3
+      }
+    }
+  ]
+  name "south wall"
+  boundingObject Box {
+    size 2.5 0.05 0.3
+  }
+}
+
+DEF WALL_EAST Solid {
+  translation 1.225 0 0.15
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.75 0.75 0.72
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.05 2.5 0.3
+      }
+    }
+  ]
+  name "east wall"
+  boundingObject Box {
+    size 0.05 2.5 0.3
+  }
+}
+
+DEF WALL_WEST Solid {
+  translation -1.225 0 0.15
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.75 0.75 0.72
+        roughness 1
+        metalness 0
+      }
+      geometry Box {
+        size 0.05 2.5 0.3
+      }
+    }
+  ]
+  name "west wall"
+  boundingObject Box {
+    size 0.05 2.5 0.3
+  }
+}
+
+DEF OBSTACLE_BLUE Solid {
+  translation 0.55 0.55 0.09
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.05 0.15 0.7
+        roughness 0.8
+        metalness 0
+      }
+      geometry Box {
+        size 0.18 0.18 0.18
+      }
+    }
+  ]
+  name "blue obstacle"
+  boundingObject Box {
+    size 0.18 0.18 0.18
+  }
+}
+
+DEF OBSTACLE_GREEN Solid {
+  translation 0.15 -0.62 0.07
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.05 0.55 0.15
+        roughness 0.85
+        metalness 0
+      }
+      geometry Box {
+        size 0.14 0.14 0.14
+      }
+    }
+  ]
+  name "green obstacle"
+  boundingObject Box {
+    size 0.14 0.14 0.14
+  }
+}
+
+# 仅作前向相机视觉目标：黑白格占位图案，不是可解码二维码。
+# 控制器不会解码，也不会在结果中声称识别成功。
+DEF QR_VISUAL_PLACEHOLDER Solid {
+  translation 0.95 0 0.19
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.95 0.95 0.95
+        roughness 0.9
+        metalness 0
+      }
+      geometry Box {
+        size 0.012 0.32 0.32
+      }
+    }
+    Transform {
+      translation -0.008 0.1 0.1
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.02 0.02 0.02
+            roughness 0.9
+            metalness 0
+          }
+          geometry Box {
+            size 0.006 0.075 0.075
+          }
+        }
+      ]
+    }
+    Transform {
+      translation -0.008 -0.1 0.1
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.02 0.02 0.02
+            roughness 0.9
+            metalness 0
+          }
+          geometry Box {
+            size 0.006 0.075 0.075
+          }
+        }
+      ]
+    }
+    Transform {
+      translation -0.008 0.1 -0.1
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.02 0.02 0.02
+            roughness 0.9
+            metalness 0
+          }
+          geometry Box {
+            size 0.006 0.075 0.075
+          }
+        }
+      ]
+    }
+    Transform {
+      translation -0.008 -0.1 -0.1
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.02 0.02 0.02
+            roughness 0.9
+            metalness 0
+          }
+          geometry Box {
+            size 0.006 0.075 0.075
+          }
+        }
+      ]
+    }
+    Transform {
+      translation -0.008 0 0
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.02 0.02 0.02
+            roughness 0.9
+            metalness 0
+          }
+          geometry Box {
+            size 0.006 0.06 0.06
+          }
+        }
+      ]
+    }
+  ]
+  name "qr visual placeholder (not decodable)"
+}
+
+# 世界坐标中的物块，初始位于机械臂下方；机器人移动后不再位于相机正下方。
+# 仅作视觉目标，不作抓取或搬运结论。
+DEF BLOCK_TARGET Solid {
+  translation -0.6 0.12 0.035
+  children [
+    Shape {
+      appearance PBRAppearance {
+        baseColor 0.8 0.12 0.08
+        roughness 0.85
+        metalness 0
+      }
+      geometry Box {
+        size 0.11 0.11 0.07
+      }
+    }
+  ]
+  name "visual block target"
+  boundingObject Box {
+    size 0.11 0.11 0.07
+  }
+}
+
+DEF CAR Robot {
+  translation -0.85 0 0.071
+  name "car_smoke_robot"
+  model "simplified skid-steer car (not D500 / not real mecanum)"
+  description "minimal four-wheel skid-steer test platform"
+  controller "car_smoke_supervisor"
+  supervisor TRUE
+  children [
+    DEF CHASSIS Shape {
+      appearance PBRAppearance {
+        baseColor 0.82 0.55 0.08
+        roughness 0.6
+        metalness 0.1
+      }
+      geometry Box {
+        size 0.24 0.18 0.06
+      }
+    }
+    DEF CAR_TOP_SHAPE Pose {
+      translation 0 0 0.045
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.18 0.18 0.2
+            roughness 0.7
+            metalness 0.1
+          }
+          geometry Box {
+            size 0.16 0.12 0.03
+          }
+        }
+      ]
+    }
+
+    # 前向相机：Webots Camera 默认沿 +X、上方向 +Z，因此无需旋转即可正对 +X 的二维码占位板。
+    DEF FRONT_CAMERA Camera {
+      translation 0.12 0 0.025
+      name "front_camera"
+      fieldOfView 0.95
+      width 160
+      height 120
+      near 0.02
+      far 4.0
+      antiAliasing TRUE
+    }
+
+    # 通用二维激光扫描占位（cylindrical、单层、水平 360°），不是任何具体型号雷达。
+    DEF LIDAR_PLACEHOLDER Lidar {
+      translation 0 0 0.06
+      name "lidar_2d"
+      horizontalResolution 180
+      fieldOfView 6.283185
+      numberOfLayers 1
+      near 0.02
+      minRange 0.05
+      maxRange 4.0
+      type "fixed"
+      projection "cylindrical"
+    }
+
+    # 通用航向/姿态传感器，不是经过标定的 HWT101。
+    DEF HEADING_IMU InertialUnit {
+      translation 0 0 0.03
+      name "heading_imu"
+      noise 0
+    }
+
+    # 简化机械臂：Supervisor 移动该 Transform，物块相机固定在其末端。
+    DEF ARM_LINK Transform {
+      translation 0.25 0.12 0.36
+      children [
+        DEF ARM_MAST Solid {
+          translation 0 0 0.1
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.25 0.25 0.28
+                roughness 0.5
+                metalness 0.6
+              }
+              geometry Box {
+                size 0.035 0.035 0.22
+              }
+            }
+          ]
+          name "arm mast (visual)"
+        }
+        DEF ARM_CAMERA_MOUNT Solid {
+          translation 0 0 0
+          children [
+            Shape {
+              appearance PBRAppearance {
+                baseColor 0.1 0.1 0.12
+                roughness 0.6
+                metalness 0.2
+              }
+              geometry Box {
+                size 0.07 0.07 0.05
+              }
+            }
+            # Camera 默认沿 +X；绕 Y 轴 +90° 后朝向 -Z，即竖直向下。
+            DEF ARM_CAMERA Camera {
+              translation 0 0 -0.03
+              rotation 0 1 0 1.5708
+              name "arm_camera"
+              fieldOfView 0.9
+              width 128
+              height 128
+              near 0.01
+              far 2.0
+              antiAliasing TRUE
+            }
+          ]
+          name "arm camera mount"
+        }
+      ]
+    }
+
+    DEF WHEEL_FL HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        anchor 0.08 0.1 -0.02
+      }
+      device [
+        RotationalMotor {
+          name "wheel_fl_drive"
+          maxVelocity 20
+          maxTorque 4
+        }
+        PositionSensor {
+          name "wheel_fl_sensor"
+        }
+      ]
+      endPoint Solid {
+        translation 0.08 0.1 -0.02
+        children [
+          Pose {
+            rotation 1 0 0 1.5708
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.06 0.06 0.06
+                  roughness 0.9
+                  metalness 0
+                }
+                geometry Cylinder {
+                  height 0.03
+                  radius 0.045
+                }
+              }
+            ]
+          }
+        ]
+        name "front left wheel"
+        boundingObject Pose {
+          rotation 1 0 0 1.5708
+          children [
+            Cylinder {
+              height 0.03
+              radius 0.045
+            }
+          ]
+        }
+        physics Physics {
+          density 600
+        }
+      }
+    }
+
+    DEF WHEEL_FR HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        anchor 0.08 -0.1 -0.02
+      }
+      device [
+        RotationalMotor {
+          name "wheel_fr_drive"
+          maxVelocity 20
+          maxTorque 4
+        }
+        PositionSensor {
+          name "wheel_fr_sensor"
+        }
+      ]
+      endPoint Solid {
+        translation 0.08 -0.1 -0.02
+        children [
+          Pose {
+            rotation 1 0 0 1.5708
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.06 0.06 0.06
+                  roughness 0.9
+                  metalness 0
+                }
+                geometry Cylinder {
+                  height 0.03
+                  radius 0.045
+                }
+              }
+            ]
+          }
+        ]
+        name "front right wheel"
+        boundingObject Pose {
+          rotation 1 0 0 1.5708
+          children [
+            Cylinder {
+              height 0.03
+              radius 0.045
+            }
+          ]
+        }
+        physics Physics {
+          density 600
+        }
+      }
+    }
+
+    DEF WHEEL_RL HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        anchor -0.08 0.1 -0.02
+      }
+      device [
+        RotationalMotor {
+          name "wheel_rl_drive"
+          maxVelocity 20
+          maxTorque 4
+        }
+        PositionSensor {
+          name "wheel_rl_sensor"
+        }
+      ]
+      endPoint Solid {
+        translation -0.08 0.1 -0.02
+        children [
+          Pose {
+            rotation 1 0 0 1.5708
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.06 0.06 0.06
+                  roughness 0.9
+                  metalness 0
+                }
+                geometry Cylinder {
+                  height 0.03
+                  radius 0.045
+                }
+              }
+            ]
+          }
+        ]
+        name "rear left wheel"
+        boundingObject Pose {
+          rotation 1 0 0 1.5708
+          children [
+            Cylinder {
+              height 0.03
+              radius 0.045
+            }
+          ]
+        }
+        physics Physics {
+          density 600
+        }
+      }
+    }
+
+    DEF WHEEL_RR HingeJoint {
+      jointParameters HingeJointParameters {
+        axis 0 1 0
+        anchor -0.08 -0.1 -0.02
+      }
+      device [
+        RotationalMotor {
+          name "wheel_rr_drive"
+          maxVelocity 20
+          maxTorque 4
+        }
+        PositionSensor {
+          name "wheel_rr_sensor"
+        }
+      ]
+      endPoint Solid {
+        translation -0.08 -0.1 -0.02
+        children [
+          Pose {
+            rotation 1 0 0 1.5708
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.06 0.06 0.06
+                  roughness 0.9
+                  metalness 0
+                }
+                geometry Cylinder {
+                  height 0.03
+                  radius 0.045
+                }
+              }
+            ]
+          }
+        ]
+        name "rear right wheel"
+        boundingObject Pose {
+          rotation 1 0 0 1.5708
+          children [
+            Cylinder {
+              height 0.03
+              radius 0.045
+            }
+          ]
+        }
+        physics Physics {
+          density 600
+        }
+      }
+    }
+  ]
+  boundingObject Box {
+    size 0.24 0.18 0.06
+  }
+  physics Physics {
+    density 400
+  }
+}

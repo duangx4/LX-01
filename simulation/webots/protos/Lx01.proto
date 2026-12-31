@@ -1,0 +1,519 @@
+#VRML_SIM R2025a utf8
+# template language: javascript
+# LX-01 from the team's 2026-12-04 Fusion assembly. Distances are metres.
+# Local +X points to the lidar end, +Y to the left, +Z up from the wheel plane.
+# Each mesh stores body coordinates at the exported joint pose. Endpoint transforms
+# subtract the corresponding origin, so rotation and sliding act on that link alone.
+# The chassis follows encoder-driven planar kinematics. Joint limits, speed and
+# torque values are simulation settings pending physical travel and load measurements.
+PROTO Lx01 [
+  field SFVec3f translation 0 0 0
+  field SFRotation rotation 0 0 1 0
+  field SFString name "LX-01"
+  field SFString controller "lx01_controller"
+  field MFString controllerArgs []
+  # Enable the dynamic arm on a parked base for contact and friction studies.
+  field SFBool dynamicArm FALSE
+  field SFBool mobilePhysics FALSE
+  field SFBool deployableLidar FALSE
+  field SFString trayContactMaterial "default"
+  field SFBool supervisor TRUE
+  field MFNode inspectionDevices []
+] {
+  Robot {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    controller IS controller
+    controllerArgs IS controllerArgs
+    supervisor IS supervisor
+    model "LX-01"
+    %< if (fields.mobilePhysics.value) { >%
+    contactMaterial "roller"
+    physics Physics { density -1 mass 4 centerOfMass [0 0 0.055] inertiaMatrix [ .035 .04 .055 0 0 0 ] }
+    %< } >%
+    children [
+      Group { children IS inspectionDevices }
+      Shape {
+        castShadows FALSE
+        appearance PBRAppearance { baseColor .47 .56 .62 roughness .65 metalness .3 }
+        geometry Mesh { url ["meshes/lx01/chassis_decks.stl"] }
+      }
+      Shape {
+        castShadows FALSE
+        appearance PBRAppearance { baseColor .23 .26 .29 roughness .65 metalness .18 }
+        geometry Mesh { url ["meshes/lx01/chassis_drives.stl"] }
+      }
+      Shape {
+        castShadows FALSE
+        appearance PBRAppearance { baseColor .12 .36 .24 roughness .65 metalness .08 }
+        geometry Mesh { url ["meshes/lx01/chassis_electronics.stl"] }
+      }
+      Shape {
+        castShadows FALSE
+        appearance PBRAppearance { baseColor .16 .23 .32 roughness .65 metalness .15 }
+        geometry Mesh { url ["meshes/lx01/chassis_power.stl"] }
+      }
+      Shape {
+        castShadows FALSE
+        appearance PBRAppearance { baseColor .69 .64 .51 roughness .65 metalness .55 }
+        geometry Mesh { url ["meshes/lx01/chassis_hardware.stl"] }
+      }
+      InertialUnit { translation -0.002 -0.0885 0.018013 name "navigation_imu" }
+      DEF WHEEL_FL HingeJoint {
+        jointParameters HingeJointParameters { axis 0 1 0 anchor 0.1015 0.1107 0.038113254 }
+        device [
+          RotationalMotor { name "wheel_fl" maxVelocity 20 maxTorque 50 acceleration 50 sound "" }
+          PositionSensor { name "encoder_fl" }
+        ]
+        endPoint DEF ROTOR_FL Solid {
+          translation 0.1015 0.1107 0.038113254
+          name "wheel_fl_link"
+          %< if (fields.mobilePhysics.value) { >%
+          contactMaterial "roller"
+          physics Physics { density -1 mass .10 }
+          %< } >%
+          children [
+            Pose {
+              translation -0.1015 -0.1107 -0.038113254
+              children [
+                Shape {
+                  castShadows FALSE
+                  appearance PBRAppearance { baseColor .11 .14 .17 roughness 0.65 metalness 0.2 }
+                  geometry Mesh { url ["meshes/lx01/wheel_fl.stl"] }
+                }
+              ]
+            }
+          ]
+          boundingObject Pose {
+            rotation 1 0 0 1.570796327
+            children [ Cylinder { height 0.0408495 radius 0.038113254 subdivision 24 } ]
+          }
+        }
+      }
+      DEF WHEEL_FR HingeJoint {
+        jointParameters HingeJointParameters { axis 0 1 0 anchor 0.1015 -0.1107 0.038113254 }
+        device [
+          RotationalMotor { name "wheel_fr" maxVelocity 20 maxTorque 50 acceleration 50 sound "" }
+          PositionSensor { name "encoder_fr" }
+        ]
+        endPoint DEF ROTOR_FR Solid {
+          translation 0.1015 -0.1107 0.038113254
+          name "wheel_fr_link"
+          %< if (fields.mobilePhysics.value) { >%
+          contactMaterial "roller"
+          physics Physics { density -1 mass .10 }
+          %< } >%
+          children [
+            Pose {
+              translation -0.1015 0.1107 -0.038113254
+              children [
+                Shape {
+                  castShadows FALSE
+                  appearance PBRAppearance { baseColor .11 .14 .17 roughness 0.65 metalness 0.2 }
+                  geometry Mesh { url ["meshes/lx01/wheel_fr.stl"] }
+                }
+              ]
+            }
+          ]
+          boundingObject Pose {
+            rotation 1 0 0 1.570796327
+            children [ Cylinder { height 0.0408495 radius 0.038113254 subdivision 24 } ]
+          }
+        }
+      }
+      DEF WHEEL_RL HingeJoint {
+        jointParameters HingeJointParameters { axis 0 1 0 anchor -0.1015 0.1107 0.038113254 }
+        device [
+          RotationalMotor { name "wheel_rl" maxVelocity 20 maxTorque 50 acceleration 50 sound "" }
+          PositionSensor { name "encoder_rl" }
+        ]
+        endPoint DEF ROTOR_RL Solid {
+          translation -0.1015 0.1107 0.038113254
+          name "wheel_rl_link"
+          %< if (fields.mobilePhysics.value) { >%
+          contactMaterial "roller"
+          physics Physics { density -1 mass .10 }
+          %< } >%
+          children [
+            Pose {
+              translation 0.1015 -0.1107 -0.038113254
+              children [
+                Shape {
+                  castShadows FALSE
+                  appearance PBRAppearance { baseColor .11 .14 .17 roughness 0.65 metalness 0.2 }
+                  geometry Mesh { url ["meshes/lx01/wheel_rl.stl"] }
+                }
+              ]
+            }
+          ]
+          boundingObject Pose {
+            rotation 1 0 0 1.570796327
+            children [ Cylinder { height 0.0408495 radius 0.038113254 subdivision 24 } ]
+          }
+        }
+      }
+      DEF WHEEL_RR HingeJoint {
+        jointParameters HingeJointParameters { axis 0 1 0 anchor -0.1015 -0.1107 0.038113254 }
+        device [
+          RotationalMotor { name "wheel_rr" maxVelocity 20 maxTorque 50 acceleration 50 sound "" }
+          PositionSensor { name "encoder_rr" }
+        ]
+        endPoint DEF ROTOR_RR Solid {
+          translation -0.1015 -0.1107 0.038113254
+          name "wheel_rr_link"
+          %< if (fields.mobilePhysics.value) { >%
+          contactMaterial "roller"
+          physics Physics { density -1 mass .10 }
+          %< } >%
+          children [
+            Pose {
+              translation 0.1015 0.1107 -0.038113254
+              children [
+                Shape {
+                  castShadows FALSE
+                  appearance PBRAppearance { baseColor .11 .14 .17 roughness 0.65 metalness 0.2 }
+                  geometry Mesh { url ["meshes/lx01/wheel_rr.stl"] }
+                }
+              ]
+            }
+          ]
+          boundingObject Pose {
+            rotation 1 0 0 1.570796327
+            children [ Cylinder { height 0.0408495 radius 0.038113254 subdivision 24 } ]
+          }
+        }
+      }
+      # The optional simulation servo rotates the lower horn around its CAD axis.
+      # Hardware stop angles, feedback, and PWM wiring await measurement.
+      %< if (fields.deployableLidar.value) { >%
+      DEF RADAR_DEPLOY HingeJoint {
+        jointParameters HingeJointParameters { axis 0 0 1 anchor 0.1325 0.062694297 0.013113254 }
+        device [
+          RotationalMotor { name "lidar_deploy_motor" minPosition 0 maxPosition 1.570796327 maxVelocity 1.5 maxTorque 1 sound "" }
+          PositionSensor { name "lidar_deploy_sensor" }
+        ]
+        endPoint DEF RADAR_PIVOT Solid {
+          name "lidar pivot and moving bracket"
+          %< if (fields.mobilePhysics.value) { >%
+          physics Physics { density -1 mass .04 centerOfMass [0 -.03 .015] inertiaMatrix [.00003 .00002 .00004 0 0 0] }
+          %< } >%
+      %< } else { >%
+      DEF RADAR_PIVOT Pose {
+      %< } >%
+        translation 0.1325 0.062694297 0.013113254
+        children [
+          Pose {
+            translation -0.1325 -0.062694297 -0.013113254
+            children [
+              Shape {
+                castShadows FALSE
+                appearance PBRAppearance { baseColor .25 .44 .45 roughness 0.65 metalness 0.2 }
+                geometry Mesh { url ["meshes/lx01/radar_bracket.stl"] }
+              }
+            ]
+          }
+          DEF LIDAR_CASING Pose {
+            translation -0.1325 -0.062694297 -0.013113254
+            children [
+              Shape {
+                castShadows FALSE
+                appearance PBRAppearance { baseColor .075 .15 .17 roughness 0.5 metalness 0.15 }
+                geometry Mesh { url ["meshes/lx01/radar_head.stl"] }
+              }
+            ]
+          }
+          DEF LIDAR_SENSOR Lidar {
+            translation -0.00715 -0.062185606 0.0272
+            rotation 0 0 1 1.570796327
+            name "navigation_lidar"
+            horizontalResolution 480
+            fieldOfView 6.283185307
+            verticalFieldOfView 0.001
+            numberOfLayers 1
+            projection "cylindrical"
+            near 0.001
+            minRange 0.001
+            maxRange 12
+          }
+        ]
+      }
+      %< if (fields.deployableLidar.value) { >%
+      }
+      %< } >%
+      DEF ARM_YAW HingeJoint {
+        jointParameters HingeJointParameters {
+          axis 0 0 1
+          anchor -0.002 -0.0845 0.080613254
+        }
+        device [
+          RotationalMotor {
+            name "arm_yaw"
+            maxVelocity 0.8
+            maxTorque 10
+            minPosition -3.141592654 maxPosition 3.141592654
+            sound ""
+          }
+          PositionSensor { name "arm_yaw_sensor" }
+        ]
+        endPoint DEF ARM_YAW_LINK Solid {
+          translation -0.002 -0.0845 0.080613254
+          name "arm_yaw_link"
+          %< if (fields.dynamicArm.value) { >%
+          physics Physics { density -1 mass 0.4 centerOfMass [ 0 0 .12 ] inertiaMatrix [ .002 .002 .001 0 0 0 ] }
+          %< } >%
+          children [
+            Pose {
+              translation 0.002 0.0845 -0.080613254
+              children [
+                Shape {
+                  castShadows FALSE
+                  appearance PBRAppearance { baseColor .49 .42 .32 roughness 0.65 metalness 0.2 }
+                  geometry Mesh { url ["meshes/lx01/arm_yaw.stl"] }
+                }
+              ]
+            }
+            DEF ARM_LIFT SliderJoint {
+              jointParameters JointParameters {
+                axis 0 0 1
+                minStop -0.12 maxStop 0.01
+              }
+              device [
+                LinearMotor {
+                  name "arm_lift"
+                  maxVelocity 0.08
+                  maxForce 100
+                  minPosition -0.12 maxPosition 0.01
+                  sound ""
+                }
+                PositionSensor { name "arm_lift_sensor" }
+              ]
+              endPoint DEF ARM_LIFT_LINK Solid {
+                translation 0 0 0.207236746
+                name "arm_lift_link"
+                %< if (fields.dynamicArm.value) { >%
+                physics Physics { density -1 mass 0.35 centerOfMass [ 0 -.01 .01 ] inertiaMatrix [ .0007 .0007 .0006 0 0 0 ] }
+                %< } >%
+                children [
+                  Pose {
+                    translation 0.002 0.0845 -0.28785
+                    children [
+                      Shape {
+                        castShadows FALSE
+                        appearance PBRAppearance { baseColor .76 .59 .34 roughness 0.65 metalness 0.2 }
+                        geometry Mesh { url ["meshes/lx01/arm_lift.stl"] }
+                      }
+                    ]
+                  }
+                  DEF ARM_REACH SliderJoint {
+                    jointParameters JointParameters {
+                      axis 0.071825748 0.997417196 0
+                      minStop -0.12 maxStop 0.055
+                    }
+                    device [
+                      LinearMotor {
+                        name "arm_reach"
+                        maxVelocity 0.1
+                        maxForce 100
+                        minPosition -0.12 maxPosition 0.055
+                        sound ""
+                      }
+                      PositionSensor { name "arm_reach_sensor" }
+                    ]
+                    endPoint DEF ARM_TOOL Solid {
+                      translation -0.006910583 0.229043387 -0.078736746
+                      name "arm_reach_link"
+                      %< if (fields.dynamicArm.value) { >%
+                      physics Physics { density -1 mass 0.25 centerOfMass [ -.02 -.10 .05 ] inertiaMatrix [ .002 .0008 .002 0 0 0 ] }
+                      %< } >%
+                      children [
+                        Pose {
+                          translation 0.008910583 -0.144543387 -0.209113254
+                          children [
+                            Shape {
+                              castShadows FALSE
+                              appearance PBRAppearance { baseColor .56 .64 .66 roughness 0.65 metalness 0.2 }
+                              geometry Mesh { url ["meshes/lx01/arm_reach.stl"] }
+                            }
+                          ]
+                        }
+                        %< if (fields.mobilePhysics.value) { >%
+                        # Provisional wrist-camera calibration, expressed in TCP coordinates.
+                        Camera { name "lx01_wrist" translation 0 .075 .125 rotation 0 1 0 1.570796327
+                          width 640 height 480 fieldOfView 1.05 near .01 far 1.0 antiAliasing TRUE }
+                        %< } >%
+                        DEF GRIP_LEFT HingeJoint {
+                          jointParameters HingeJointParameters {
+                            axis 0.071825748 0.997417196 0
+                            anchor -0.012501417 -0.002965387 0.084291746
+                            minStop 0 maxStop 0.3
+                          }
+                          device [
+                            RotationalMotor {
+                              name "arm_grip::left"
+                              maxVelocity 0.8
+                              maxTorque %<= fields.dynamicArm.value ? 0.15 : 2 >%
+                              minPosition 0 maxPosition 0.3
+                              multiplier 1
+                              sound ""
+                            }
+                            PositionSensor { name "arm_grip_sensor" }
+                          ]
+                          endPoint DEF JAW_LEFT %<= fields.dynamicArm.value ? 'TouchSensor' : 'Solid' >% {
+                            %< if (fields.dynamicArm.value) { >%
+                            type "force-3d"
+                            contactMaterial "grip"
+                            %< } >%
+                            translation -0.012501417 -0.002965387 0.084291746
+                            name "jaw_left_link"
+                            %< if (fields.dynamicArm.value) { >%
+                            physics Physics { density -1 mass 0.025 centerOfMass [ -.005 .004 -.050 ] inertiaMatrix [ .000035 .000035 .000008 0 0 0 ] }
+                            %< } >%
+                            children [
+                              Pose {
+                                translation 0.021412 -0.141578 -0.293405
+                                children [
+                                  Shape {
+                                    castShadows FALSE
+                                    appearance PBRAppearance { baseColor .85 .52 .24 roughness 0.65 metalness 0.2 }
+                                    geometry DEF JAW_LEFT_GEOMETRY Mesh { url ["meshes/lx01/jaw_left.stl"] }
+                                  }
+                                ]
+                              }
+                            ]
+                            boundingObject Pose { translation 0.021412 -0.141578 -0.293405 children [ USE JAW_LEFT_GEOMETRY ] }
+                          }
+                        }
+                        DEF GRIP_RIGHT HingeJoint {
+                          jointParameters HingeJointParameters {
+                            axis 0.071825748 0.997417196 0
+                            anchor 0.012434583 -0.004760387 0.084291746
+                            minStop -0.3 maxStop 0
+                          }
+                          device [
+                            RotationalMotor {
+                              name "arm_grip::right"
+                              maxVelocity 0.8
+                              maxTorque %<= fields.dynamicArm.value ? 0.15 : 2 >%
+                              minPosition -0.3 maxPosition 0
+                              multiplier -1
+                              sound ""
+                            }
+                            PositionSensor { name "arm_grip_right_sensor" }
+                          ]
+                          endPoint DEF JAW_RIGHT %<= fields.dynamicArm.value ? 'TouchSensor' : 'Solid' >% {
+                            %< if (fields.dynamicArm.value) { >%
+                            type "force-3d"
+                            contactMaterial "grip"
+                            %< } >%
+                            translation 0.012434583 -0.004760387 0.084291746
+                            name "jaw_right_link"
+                            %< if (fields.dynamicArm.value) { >%
+                            physics Physics { density -1 mass 0.025 centerOfMass [ .005 .004 -.050 ] inertiaMatrix [ .000035 .000035 .000008 0 0 0 ] }
+                            %< } >%
+                            children [
+                              Pose {
+                                translation -0.003524 -0.139783 -0.293405
+                                children [
+                                  Shape {
+                                    castShadows FALSE
+                                    appearance PBRAppearance { baseColor .85 .52 .24 roughness 0.65 metalness 0.2 }
+                                    geometry DEF JAW_RIGHT_GEOMETRY Mesh { url ["meshes/lx01/jaw_right.stl"] }
+                                  }
+                                ]
+                              }
+                            ]
+                            boundingObject Pose { translation -0.003524 -0.139783 -0.293405 children [ USE JAW_RIGHT_GEOMETRY ] }
+                          }
+                        }
+                      ]
+                      boundingObject Group {
+                        children [
+                          Pose { translation -0.042889 -0.151943 0.078737 rotation 0 0 1 -0.07189 children [ Box { size 0.007 0.295 0.007 } ] }
+                          Pose { translation -0.047189 -0.151513 0.072487 rotation 0 0 1 -0.07189 children [ Box { size 0.008 0.292 0.018 } ] }
+                          Pose { translation -0.01444 -0.02739 0.093737 children [ Box { size 0.022822 0.046343 0.057 } ] }
+                        ]
+                      }
+                    }
+                  }
+                ]
+                boundingObject Group {
+                  children [
+                    Pose { translation -0.046352 0.014868 0.012 children [ Box { size 0.011388 0.103021 0.044 } ] }
+                    Pose { translation -0.003193 0.059383 0.0295 children [ Box { size 0.077762 0.044904 0.041 } ] }
+                    Pose { translation -0.00367 -0.002515 0 children [ Box { size 0.089273 0.076904 0.016 } ] }
+                  ]
+                }
+              }
+            }
+          ]
+          boundingObject Group {
+            children [
+              Pose { translation 0 0 0.016387 children [ Cylinder { radius 0.0425 height 0.03 subdivision 24 } ] }
+              Pose { translation -0.037464 -0.02738 0.1223 children [ Box { size 0.005219 0.007255 0.225 } ] }
+              Pose { translation 0.026492 0.02817 0.1223 children [ Box { size 0.005219 0.007254 0.225 } ] }
+              Pose { translation -0.033154 0.032466 0.1223 children [ Box { size 0.005218 0.007255 0.225 } ] }
+              Pose { translation -0.008326 0.00248 0.2428 children [ Box { size 0.08127 0.075307 0.0485 } ] }
+            ]
+          }
+        }
+      }
+      DEF TRAY_YAW HingeJoint {
+        jointParameters HingeJointParameters {
+          axis 0 0 1
+          anchor -0.111694297 0 0.079113254
+        }
+        device [
+          RotationalMotor {
+            name "tray_yaw"
+            maxVelocity 0.8
+            maxTorque 10
+            minPosition -3.141592654 maxPosition 3.141592654
+            sound ""
+          }
+          PositionSensor { name "tray_yaw_sensor" }
+        ]
+        endPoint DEF TASK_TRAY Solid {
+          translation -0.111694297 0 0.079113254
+          name "tray_yaw_link"
+          %< if (fields.mobilePhysics.value) { >%
+          physics Physics { density -1 mass .10 centerOfMass [0 0 .004] inertiaMatrix [.0002 .0002 .0004 0 0 0] }
+          %< } >%
+          contactMaterial IS trayContactMaterial
+          children [
+            Pose {
+              translation 0.111694297 0 -0.079113254
+              children [
+                Shape {
+                  castShadows FALSE
+                  appearance PBRAppearance { baseColor .17 .45 .38 roughness 0.65 metalness 0.2 }
+                  geometry DEF TRAY_GEOMETRY Mesh { url ["meshes/lx01/tray.stl"] }
+                }
+              ]
+            }
+          ]
+          boundingObject Pose { translation 0.111694297 0 -0.079113254 children [ USE TRAY_GEOMETRY ] }
+        }
+      }
+    ]
+    # Rigid deck, battery and drive bodies only. The exported loose wire tails extend below the wheel plane.
+    boundingObject Group {
+      children [
+        %< if (fields.mobilePhysics.value) { >%
+        # Normal support pads keep the hard spinning cylinders clear of the
+        # floor. Tangential traction is integrated separately at the four hubs.
+        %< for (const x of [-.1015,.1015]) for (const y of [-.1107,.1107]) { >%
+        Pose { translation %<= x >% %<= y >% .005 children [ Sphere { radius .0055 } ] }
+        %< } >%
+        %< } >%
+        Pose { translation 0.0005 0 0.071113 children [ Box { size 0.286 0.251 0.004 } ] }
+        Pose { translation -0.002 0 0.007113 children [ Box { size 0.136 0.251 0.004 } ] }
+        Pose { translation 0.0005 0.082 0.037113 children [ Box { size 0.083 0.068 0.056 } ] }
+        Pose { translation -0.1015 -0.06 0.038113 children [ Box { size 0.042 0.05 0.042 } ] }
+        Pose { translation -0.1015 0.06 0.038113 children [ Box { size 0.042 0.05 0.042 } ] }
+        Pose { translation 0.1015 -0.06 0.038113 children [ Box { size 0.042 0.05 0.042 } ] }
+        Pose { translation 0.1015 0.06 0.038113 children [ Box { size 0.042 0.05 0.042 } ] }
+      ]
+    }
+  }
+}

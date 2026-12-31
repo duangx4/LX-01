@@ -1,0 +1,1525 @@
+{
+  "schema": "car_arena_semantic_map/v1",
+  "world_file": "worlds/car_arena.wbt",
+  "world_file_base": "scene directory containing worlds/ and controllers/",
+  "coordinate_system": {
+    "frame": "ENU",
+    "origin": "arena centre",
+    "x": "east",
+    "y": "north",
+    "z": "up",
+    "length_unit": "m",
+    "angle_unit": "rad",
+    "yaw_definition": "counter-clockwise from +x about +z"
+  },
+  "rule_source": {
+    "title": "02-2027年第十届 智能+工程创新赛道竞赛命题与运行",
+    "path": "参考资料/赛事规则/2027最新规则_用户提供_2026-10-16/02-2027年第十届 智能+工程创新赛道竞赛命题与运行.pdf",
+    "pages": "3-6（图1-图5、表2-表3）",
+    "sha256": "d7d42f4a05d06b8a4878aca7ca22af614bbfb0a7afb16e2deb67e79e2ea27a05",
+    "size_bytes": 647037
+  },
+  "config_sha256": "de764f43f5bb01ca1b5bdf33db8f70e5854225b51edfe2d01a51408e9740dbe9",
+  "world_sha256": "392f21fbf20538a258807b647b576716188927e2cb5c308e0dc878424a9dd597",
+  "field": {
+    "size_m": [
+      2.4,
+      2.4
+    ],
+    "bounds_m": [
+      -1.2,
+      -1.2,
+      1.2,
+      1.2
+    ],
+    "corridor_width_m": 0.4,
+    "source": "正式规则第3页 + 图1",
+    "status": "rule"
+  },
+  "passable_gray": {
+    "definition": "field minus the four forbidden blocks; includes central cross and outer perimeter",
+    "includes_outer_perimeter": true,
+    "cells": [
+      {
+        "id": "gray_00",
+        "label": "灰色通行单元",
+        "kind": "passable_gray",
+        "center_m": [
+          -0.925,
+          -0.925
+        ],
+        "size_m": [
+          0.55,
+          0.55
+        ],
+        "bounds_m": [
+          -1.2,
+          -1.2,
+          -0.65,
+          -0.65
+        ],
+        "polygon_m": [
+          [
+            -1.2,
+            -1.2
+          ],
+          [
+            -0.65,
+            -1.2
+          ],
+          [
+            -0.65,
+            -0.65
+          ],
+          [
+            -1.2,
+            -0.65
+          ]
+        ],
+        "rotation_rad": 0.0,
+        "source": "图1：整场减去四块禁行块，包含外围",
+        "status": "derived_layout"
+      },
+      {
+        "id": "gray_01",
+        "label": "灰色通行单元",
+        "kind": "passable_gray",
+        "center_m": [
+          -0.925,
+          -0.425
+        ],
+        "size_m": [
+          0.55,
+          0.45
+        ],
+        "bounds_m": [
+          -1.2,
+          -0.65,
+          -0.65,
+          -0.2
+        ],
+        "polygon_m": [
+          [
+            -1.2,
+            -0.65
+          ],
+          [
+            -0.65,
+            -0.65
+          ],
+          [
+            -0.65,
+            -0.2
+          ],
+          [
+            -1.2,
+            -0.2
+          ]
+        ],
+        "rotation_rad": 0.0,
+        "source": "图1：整场减去四块禁行块，包含外围",
+        "status": "derived_layout"
+      },
+      {
+        "id": "gray_02",
+        "label": "灰色通行单元",
+        "kind": "passable_gray",
+        "center_m": [
+          -0.925,
+          0.0
+        ],
+        "size_m": [
+          0.55,
+          0.4
+        ],
+        "bounds_m": [
+          -1.2,
+          -0.2,
+          -0.65,
+          0.2
+        ],
+        "polygon_m": [
+          [
+            -1.2,
+            -0.2
+          ],
+          [
+            -0.65,
+            -0.2
+          ],
+          [
+            -0.65,
+            0.2
+          ],
+          [
+            -1.2,
+            0.2
+          ]
+        ],
+        "rotation_rad": 0.0,
+        "source": "图1：整场减去四块禁行块，包含外围",
+        "status": "derived_layout"
+      },
+      {
+        "id": "gray_03",
+        "label": "灰色通行单元",
+        "kind": "passable_gray",
+        "center_m": [
+          -0.925,
+          0.425
+        ],
+        "size_m": [
+          0.55,
+          0.45
+        ],
+        "bounds_m": [
+          -1.2,
+          0.2,
+          -0.65,
+          0.65
+        ],
+        "polygon_m": [
+          [
+            -1.2,
+            0.2
+          ],
+          [
+            -0.65,
+            0.2
+          ],
+          [
+            -0.65,
+            0.65
+          ],
+          [
+            -1.2,
+            0.65
+          ]
+        ],
+        "rotation_rad": 0.0,
+        "source": "图1：整场减去四块禁行块，包含外围",
+        "status": "derived_layout"
+      },
+      {
+        "id": "gray_04",
+        "label": "灰色通行单元",
+        "kind": "passable_gray",
+        "center_m": [
+          -0.925,
+          0.925
+        ],
+        "size_m": [
+          0.55,
+          0.55
+        ],
+        "bounds_m": [
+          -1.2,
+          0.65,
+          -0.65,
+          1.2
+        ],
+        "polygon_m": [
+          [
+            -1.2,
+            0.65
+          ],
+          [
+            -0.65,
+            0.65
+          ],
+          [
+            -0.65,
+            1.2
+          ],
+          [
+            -1.2,
+            1.2
+          ]
+        ],
+        "rotation_rad": 0.0,
+        "source": "图1：整场减去四块禁行块，包含外围",
+        "status": "derived_layout"
+      },
+      {
+        "id": "gray_05",
+        "label": "灰色通行单元",
+        "kind": "passable_gray",
+        "center_m": [
+          -0.425,
+          -0.925
+        ],
+        "size_m": [
+          0.45,
+          0.55
+        ],
+        "bounds_m": [
+          -0.65,
+          -1.2,
+          -0.2,
+          -0.65
+        ],
+        "polygon_m": [
+          [
+            -0.65,
+            -1.2
+          ],
+          [
+            -0.2,
+            -1.2
+          ],
+          [
+            -0.2,
+            -0.65
+          ],
+          [
+            -0.65,
+            -0.65
+          ]
+        ],
+        "rotation_rad": 0.0,
+        "source": "图1：整场减去四块禁行块，包含外围",
+        "status": "derived_layout"
+      },
+      {
+        "id": "gray_06",
+        "label": "灰色通行单元",
+        "kind": "passable_gray",
+        "center_m": [
+          -0.425,
+          0.0
+        ],
+        "size_m": [
+          0.45,
+          0.4
+        ],
+        "bounds_m": [
+          -0.65,
+          -0.2,
+          -0.2,
+          0.2
+        ],
+        "polygon_m": [
+          [
+            -0.65,
+            -0.2
+          ],
+          [
+            -0.2,
+            -0.2
+          ],
+          [
+            -0.2,
+            0.2
+          ],
+          [
+            -0.65,
+            0.2
+          ]
+        ],
+        "rotation_rad": 0.0,
+        "source": "图1：整场减去四块禁行块，包含外围",
+        "status": "derived_layout"
+      },
+      {
+        "id": "gray_07",
+        "label": "灰色通行单元",
+        "kind": "passable_gray",
+        "center_m": [
+          -0.425,
+          0.925
+        ],
+        "size_m": [
+          0.45,
+          0.55
+        ],
+        "bounds_m": [
+          -0.65,
+          0.65,
+          -0.2,
+          1.2
+        ],
+        "polygon_m": [
+          [
+            -0.65,
+            0.65
+          ],
+          [
+            -0.2,
+            0.65
+          ],
+          [
+            -0.2,
+            1.2
+          ],
+          [
+            -0.65,
+            1.2
+          ]
+        ],
+        "rotation_rad": 0.0,
+        "source": "图1：整场减去四块禁行块，包含外围",
+        "status": "derived_layout"
+      },
+      {
+        "id": "gray_08",
+        "label": "灰色通行单元",
+        "kind": "passable_gray",
+        "center_m": [
+          0.0,
+          -0.925
+        ],
+        "size_m": [
+          0.4,
+          0.55
+        ],
+        "bounds_m": [
+          -0.2,
+          -1.2,
+          0.2,
+          -0.65
+        ],
+        "polygon_m": [
+          [
+            -0.2,
+            -1.2
+          ],
+          [
+            0.2,
+            -1.2
+          ],
+          [
+            0.2,
+            -0.65
+          ],
+          [
+            -0.2,
+            -0.65
+          ]
+        ],
+        "rotation_rad": 0.0,
+        "source": "图1：整场减去四块禁行块，包含外围",
+        "status": "derived_layout"
+      },
+      {
+        "id": "gray_09",
+        "label": "灰色通行单元",
+        "kind": "passable_gray",
+        "center_m": [
+          0.0,
+          -0.425
+        ],
+        "size_m": [
+          0.4,
+          0.45
+        ],
+        "bounds_m": [
+          -0.2,
+          -0.65,
+          0.2,
+          -0.2
+        ],
+        "polygon_m": [
+          [
+            -0.2,
+            -0.65
+          ],
+          [
+            0.2,
+            -0.65
+          ],
+          [
+            0.2,
+            -0.2
+          ],
+          [
+            -0.2,
+            -0.2
+          ]
+        ],
+        "rotation_rad": 0.0,
+        "source": "图1：整场减去四块禁行块，包含外围",
+        "status": "derived_layout"
+      },
+      {
+        "id": "gray_10",
+        "label": "灰色通行单元",
+        "kind": "passable_gray",
+        "center_m": [
+          0.0,
+          0.0
+        ],
+        "size_m": [
+          0.4,
+          0.4
+        ],
+        "bounds_m": [
+          -0.2,
+          -0.2,
+          0.2,
+          0.2
+        ],
+        "polygon_m": [
+          [
+            -0.2,
+            -0.2
+          ],
+          [
+            0.2,
+            -0.2
+          ],
+          [
+            0.2,
+            0.2
+          ],
+          [
+            -0.2,
+            0.2
+          ]
+        ],
+        "rotation_rad": 0.0,
+        "source": "图1：整场减去四块禁行块，包含外围",
+        "status": "derived_layout"
+      },
+      {
+        "id": "gray_11",
+        "label": "灰色通行单元",
+        "kind": "passable_gray",
+        "center_m": [
+          0.0,
+          0.425
+        ],
+        "size_m": [
+          0.4,
+          0.45
+        ],
+        "bounds_m": [
+          -0.2,
+          0.2,
+          0.2,
+          0.65
+        ],
+        "polygon_m": [
+          [
+            -0.2,
+            0.2
+          ],
+          [
+            0.2,
+            0.2
+          ],
+          [
+            0.2,
+            0.65
+          ],
+          [
+            -0.2,
+            0.65
+          ]
+        ],
+        "rotation_rad": 0.0,
+        "source": "图1：整场减去四块禁行块，包含外围",
+        "status": "derived_layout"
+      },
+      {
+        "id": "gray_12",
+        "label": "灰色通行单元",
+        "kind": "passable_gray",
+        "center_m": [
+          0.0,
+          0.925
+        ],
+        "size_m": [
+          0.4,
+          0.55
+        ],
+        "bounds_m": [
+          -0.2,
+          0.65,
+          0.2,
+          1.2
+        ],
+        "polygon_m": [
+          [
+            -0.2,
+            0.65
+          ],
+          [
+            0.2,
+            0.65
+          ],
+          [
+            0.2,
+            1.2
+          ],
+          [
+            -0.2,
+            1.2
+          ]
+        ],
+        "rotation_rad": 0.0,
+        "source": "图1：整场减去四块禁行块，包含外围",
+        "status": "derived_layout"
+      },
+      {
+        "id": "gray_13",
+        "label": "灰色通行单元",
+        "kind": "passable_gray",
+        "center_m": [
+          0.425,
+          -0.925
+        ],
+        "size_m": [
+          0.45,
+          0.55
+        ],
+        "bounds_m": [
+          0.2,
+          -1.2,
+          0.65,
+          -0.65
+        ],
+        "polygon_m": [
+          [
+            0.2,
+            -1.2
+          ],
+          [
+            0.65,
+            -1.2
+          ],
+          [
+            0.65,
+            -0.65
+          ],
+          [
+            0.2,
+            -0.65
+          ]
+        ],
+        "rotation_rad": 0.0,
+        "source": "图1：整场减去四块禁行块，包含外围",
+        "status": "derived_layout"
+      },
+      {
+        "id": "gray_14",
+        "label": "灰色通行单元",
+        "kind": "passable_gray",
+        "center_m": [
+          0.425,
+          0.0
+        ],
+        "size_m": [
+          0.45,
+          0.4
+        ],
+        "bounds_m": [
+          0.2,
+          -0.2,
+          0.65,
+          0.2
+        ],
+        "polygon_m": [
+          [
+            0.2,
+            -0.2
+          ],
+          [
+            0.65,
+            -0.2
+          ],
+          [
+            0.65,
+            0.2
+          ],
+          [
+            0.2,
+            0.2
+          ]
+        ],
+        "rotation_rad": 0.0,
+        "source": "图1：整场减去四块禁行块，包含外围",
+        "status": "derived_layout"
+      },
+      {
+        "id": "gray_15",
+        "label": "灰色通行单元",
+        "kind": "passable_gray",
+        "center_m": [
+          0.425,
+          0.925
+        ],
+        "size_m": [
+          0.45,
+          0.55
+        ],
+        "bounds_m": [
+          0.2,
+          0.65,
+          0.65,
+          1.2
+        ],
+        "polygon_m": [
+          [
+            0.2,
+            0.65
+          ],
+          [
+            0.65,
+            0.65
+          ],
+          [
+            0.65,
+            1.2
+          ],
+          [
+            0.2,
+            1.2
+          ]
+        ],
+        "rotation_rad": 0.0,
+        "source": "图1：整场减去四块禁行块，包含外围",
+        "status": "derived_layout"
+      },
+      {
+        "id": "gray_16",
+        "label": "灰色通行单元",
+        "kind": "passable_gray",
+        "center_m": [
+          0.925,
+          -0.925
+        ],
+        "size_m": [
+          0.55,
+          0.55
+        ],
+        "bounds_m": [
+          0.65,
+          -1.2,
+          1.2,
+          -0.65
+        ],
+        "polygon_m": [
+          [
+            0.65,
+            -1.2
+          ],
+          [
+            1.2,
+            -1.2
+          ],
+          [
+            1.2,
+            -0.65
+          ],
+          [
+            0.65,
+            -0.65
+          ]
+        ],
+        "rotation_rad": 0.0,
+        "source": "图1：整场减去四块禁行块，包含外围",
+        "status": "derived_layout"
+      },
+      {
+        "id": "gray_17",
+        "label": "灰色通行单元",
+        "kind": "passable_gray",
+        "center_m": [
+          0.925,
+          -0.425
+        ],
+        "size_m": [
+          0.55,
+          0.45
+        ],
+        "bounds_m": [
+          0.65,
+          -0.65,
+          1.2,
+          -0.2
+        ],
+        "polygon_m": [
+          [
+            0.65,
+            -0.65
+          ],
+          [
+            1.2,
+            -0.65
+          ],
+          [
+            1.2,
+            -0.2
+          ],
+          [
+            0.65,
+            -0.2
+          ]
+        ],
+        "rotation_rad": 0.0,
+        "source": "图1：整场减去四块禁行块，包含外围",
+        "status": "derived_layout"
+      },
+      {
+        "id": "gray_18",
+        "label": "灰色通行单元",
+        "kind": "passable_gray",
+        "center_m": [
+          0.925,
+          0.0
+        ],
+        "size_m": [
+          0.55,
+          0.4
+        ],
+        "bounds_m": [
+          0.65,
+          -0.2,
+          1.2,
+          0.2
+        ],
+        "polygon_m": [
+          [
+            0.65,
+            -0.2
+          ],
+          [
+            1.2,
+            -0.2
+          ],
+          [
+            1.2,
+            0.2
+          ],
+          [
+            0.65,
+            0.2
+          ]
+        ],
+        "rotation_rad": 0.0,
+        "source": "图1：整场减去四块禁行块，包含外围",
+        "status": "derived_layout"
+      },
+      {
+        "id": "gray_19",
+        "label": "灰色通行单元",
+        "kind": "passable_gray",
+        "center_m": [
+          0.925,
+          0.425
+        ],
+        "size_m": [
+          0.55,
+          0.45
+        ],
+        "bounds_m": [
+          0.65,
+          0.2,
+          1.2,
+          0.65
+        ],
+        "polygon_m": [
+          [
+            0.65,
+            0.2
+          ],
+          [
+            1.2,
+            0.2
+          ],
+          [
+            1.2,
+            0.65
+          ],
+          [
+            0.65,
+            0.65
+          ]
+        ],
+        "rotation_rad": 0.0,
+        "source": "图1：整场减去四块禁行块，包含外围",
+        "status": "derived_layout"
+      },
+      {
+        "id": "gray_20",
+        "label": "灰色通行单元",
+        "kind": "passable_gray",
+        "center_m": [
+          0.925,
+          0.925
+        ],
+        "size_m": [
+          0.55,
+          0.55
+        ],
+        "bounds_m": [
+          0.65,
+          0.65,
+          1.2,
+          1.2
+        ],
+        "polygon_m": [
+          [
+            0.65,
+            0.65
+          ],
+          [
+            1.2,
+            0.65
+          ],
+          [
+            1.2,
+            1.2
+          ],
+          [
+            0.65,
+            1.2
+          ]
+        ],
+        "rotation_rad": 0.0,
+        "source": "图1：整场减去四块禁行块，包含外围",
+        "status": "derived_layout"
+      }
+    ],
+    "source": "图1：灰色区域包括中央十字和外围",
+    "status": "derived_layout"
+  },
+  "forbidden_blocks": [
+    {
+      "id": "forbidden_ne",
+      "label": "淡黄色禁行块 NE",
+      "kind": "forbidden",
+      "center_m": [
+        0.425,
+        0.425
+      ],
+      "size_m": [
+        0.45,
+        0.45
+      ],
+      "bounds_m": [
+        0.2,
+        0.2,
+        0.65,
+        0.65
+      ],
+      "polygon_m": [
+        [
+          0.2,
+          0.2
+        ],
+        [
+          0.65,
+          0.2
+        ],
+        [
+          0.65,
+          0.65
+        ],
+        [
+          0.2,
+          0.65
+        ]
+      ],
+      "rotation_rad": 0.0,
+      "source": "图1：四块 450 mm 方块与中央 400 mm 车道相接",
+      "status": "derived_layout"
+    },
+    {
+      "id": "forbidden_nw",
+      "label": "淡黄色禁行块 NW",
+      "kind": "forbidden",
+      "center_m": [
+        -0.425,
+        0.425
+      ],
+      "size_m": [
+        0.45,
+        0.45
+      ],
+      "bounds_m": [
+        -0.65,
+        0.2,
+        -0.2,
+        0.65
+      ],
+      "polygon_m": [
+        [
+          -0.65,
+          0.2
+        ],
+        [
+          -0.2,
+          0.2
+        ],
+        [
+          -0.2,
+          0.65
+        ],
+        [
+          -0.65,
+          0.65
+        ]
+      ],
+      "rotation_rad": 0.0,
+      "source": "图1：四块 450 mm 方块与中央 400 mm 车道相接",
+      "status": "derived_layout"
+    },
+    {
+      "id": "forbidden_sw",
+      "label": "淡黄色禁行块 SW",
+      "kind": "forbidden",
+      "center_m": [
+        -0.425,
+        -0.425
+      ],
+      "size_m": [
+        0.45,
+        0.45
+      ],
+      "bounds_m": [
+        -0.65,
+        -0.65,
+        -0.2,
+        -0.2
+      ],
+      "polygon_m": [
+        [
+          -0.65,
+          -0.65
+        ],
+        [
+          -0.2,
+          -0.65
+        ],
+        [
+          -0.2,
+          -0.2
+        ],
+        [
+          -0.65,
+          -0.2
+        ]
+      ],
+      "rotation_rad": 0.0,
+      "source": "图1：四块 450 mm 方块与中央 400 mm 车道相接",
+      "status": "derived_layout"
+    },
+    {
+      "id": "forbidden_se",
+      "label": "淡黄色禁行块 SE",
+      "kind": "forbidden",
+      "center_m": [
+        0.425,
+        -0.425
+      ],
+      "size_m": [
+        0.45,
+        0.45
+      ],
+      "bounds_m": [
+        0.2,
+        -0.65,
+        0.65,
+        -0.2
+      ],
+      "polygon_m": [
+        [
+          0.2,
+          -0.65
+        ],
+        [
+          0.65,
+          -0.65
+        ],
+        [
+          0.65,
+          -0.2
+        ],
+        [
+          0.2,
+          -0.2
+        ]
+      ],
+      "rotation_rad": 0.0,
+      "source": "图1：四块 450 mm 方块与中央 400 mm 车道相接",
+      "status": "derived_layout"
+    }
+  ],
+  "start_stop_zones": [
+    {
+      "id": "start_top",
+      "label": "右上启停区",
+      "kind": "start_stop",
+      "center_m": [
+        1.05,
+        1.05
+      ],
+      "size_m": [
+        0.3,
+        0.3
+      ],
+      "bounds_m": [
+        0.9,
+        0.9,
+        1.2,
+        1.2
+      ],
+      "polygon_m": [
+        [
+          0.9,
+          0.9
+        ],
+        [
+          1.2,
+          0.9
+        ],
+        [
+          1.2,
+          1.2
+        ],
+        [
+          0.9,
+          1.2
+        ]
+      ],
+      "rotation_rad": 0.0,
+      "source": "图1：右上 300 mm 启停区",
+      "status": "derived_layout"
+    },
+    {
+      "id": "start_bottom",
+      "label": "右下启停区",
+      "kind": "start_stop",
+      "center_m": [
+        1.05,
+        -1.05
+      ],
+      "size_m": [
+        0.3,
+        0.3
+      ],
+      "bounds_m": [
+        0.9,
+        -1.2,
+        1.2,
+        -0.9
+      ],
+      "polygon_m": [
+        [
+          0.9,
+          -1.2
+        ],
+        [
+          1.2,
+          -1.2
+        ],
+        [
+          1.2,
+          -0.9
+        ],
+        [
+          0.9,
+          -0.9
+        ]
+      ],
+      "rotation_rad": 0.0,
+      "source": "图1：右下 300 mm 启停区",
+      "status": "derived_layout"
+    }
+  ],
+  "start_zone_policy": {
+    "default": "allow",
+    "options": [
+      "allow",
+      "deny",
+      "require_contained"
+    ],
+    "note": "allow 允许包络进入启停区；deny 禁止；require_contained 要求包络完全落在同一个启停区内。"
+  },
+  "stations": [
+    {
+      "id": "staging",
+      "label": "暂存区",
+      "kind": "station",
+      "center_m": [
+        -1.125,
+        0.0
+      ],
+      "size_m": [
+        0.15,
+        0.58
+      ],
+      "bounds_m": [
+        -1.2,
+        -0.29,
+        -1.05,
+        0.29
+      ],
+      "polygon_m": [
+        [
+          -1.2,
+          -0.29
+        ],
+        [
+          -1.05,
+          -0.29
+        ],
+        [
+          -1.05,
+          0.29
+        ],
+        [
+          -1.2,
+          0.29
+        ]
+      ],
+      "rotation_rad": 0.0,
+      "source": "图1：西侧中点 580 mm（沿 y）× 150 mm（沿 x）",
+      "status": "derived_layout",
+      "placements_m": [
+        [
+          -1.125,
+          -0.15
+        ],
+        [
+          -1.125,
+          0.0
+        ],
+        [
+          -1.125,
+          0.15
+        ]
+      ]
+    },
+    {
+      "id": "roughing",
+      "label": "粗加工区",
+      "kind": "station",
+      "center_m": [
+        0.0,
+        -1.125
+      ],
+      "size_m": [
+        0.58,
+        0.15
+      ],
+      "bounds_m": [
+        -0.29,
+        -1.2,
+        0.29,
+        -1.05
+      ],
+      "polygon_m": [
+        [
+          -0.29,
+          -1.2
+        ],
+        [
+          0.29,
+          -1.2
+        ],
+        [
+          0.29,
+          -1.05
+        ],
+        [
+          -0.29,
+          -1.05
+        ]
+      ],
+      "rotation_rad": 0.0,
+      "source": "图1：南侧中点 580 mm（沿 x）× 150 mm（沿 y）",
+      "status": "derived_layout",
+      "placements_m": [
+        [
+          -0.15,
+          -1.125
+        ],
+        [
+          0.0,
+          -1.125
+        ],
+        [
+          0.15,
+          -1.125
+        ]
+      ]
+    }
+  ],
+  "raw_material": {
+    "center_m": [
+      0.0,
+      1.27
+    ],
+    "disc_diameter_m": 0.3,
+    "height_m": 0.09,
+    "period_s": 8.0,
+    "material_ring_radius_m": 0.1,
+    "material_size_m": 0.06,
+    "material_initial_phase_rad": -1.570796327,
+    "materials": [
+      {
+        "index": 0,
+        "color_code": 1,
+        "color_name": "red",
+        "rgb": [
+          0.8,
+          0.08,
+          0.06
+        ],
+        "ring_angle_rad": -1.570796327,
+        "local_position_m": [
+          0.0,
+          -0.1
+        ],
+        "initial_world_position_m": [
+          0.0,
+          1.17
+        ]
+      },
+      {
+        "index": 1,
+        "color_code": 2,
+        "color_name": "yellow",
+        "rgb": [
+          0.95,
+          0.8,
+          0.1
+        ],
+        "ring_angle_rad": 0.523598776,
+        "local_position_m": [
+          0.08660254,
+          0.05
+        ],
+        "initial_world_position_m": [
+          0.08660254,
+          1.32
+        ]
+      },
+      {
+        "index": 2,
+        "color_code": 3,
+        "color_name": "blue",
+        "rgb": [
+          0.08,
+          0.2,
+          0.8
+        ],
+        "ring_angle_rad": 2.617993878,
+        "local_position_m": [
+          -0.08660254,
+          0.05
+        ],
+        "initial_world_position_m": [
+          -0.08660254,
+          1.32
+        ]
+      }
+    ],
+    "dwell_rule": "unknown",
+    "experimental_dwell_s": 1.0,
+    "dwell_note": "规则写明停留以现场为准；当前场景连续旋转，实验停留值只作为 assumed 配置保留。",
+    "source": "正式规则第4页图2（中心圆直径200 mm）+ 图1（转盘位置）；相位/尺寸为assumed",
+    "status": "derived_layout"
+  },
+  "qr_board": {
+    "center_m": [
+      1.35,
+      0.0,
+      0.3
+    ],
+    "size_m": [
+      0.01,
+      0.28,
+      0.28
+    ],
+    "kind": "visual_placeholder",
+    "decoded": false,
+    "decoder_implemented": false,
+    "note": "明确命名的二维码视觉占位板；没有二维码解码，结果不得声称识别成功。",
+    "source": "需求：东侧中点附近、位置可配",
+    "status": "assumed"
+  },
+  "obstacles": {
+    "seed": 42,
+    "count": 4,
+    "requested_count": 4,
+    "min_clearance_m": 0.01,
+    "avoid": [
+      "forbidden_blocks",
+      "stations",
+      "start_stop_zones",
+      "raw_material_disc",
+      "obstacle_overlap"
+    ],
+    "source": "规则：数量和位置随机抽签，现场未冻结；本文件只是 seed 决定的样本",
+    "status": "assumed",
+    "items": [
+      {
+        "id": "obstacle_00",
+        "index": 0,
+        "center_m": [
+          0.327653,
+          -1.116225
+        ],
+        "diameter_m": 0.05,
+        "height_m": 0.1,
+        "shape": "vertical_cylinder",
+        "source": "rule says random draw, quantity/positions not frozen; this is a deterministic sample",
+        "status": "assumed",
+        "seed": 42
+      },
+      {
+        "id": "obstacle_01",
+        "index": 1,
+        "center_m": [
+          -0.661201,
+          0.012585
+        ],
+        "diameter_m": 0.05,
+        "height_m": 0.1,
+        "shape": "vertical_cylinder",
+        "source": "rule says random draw, quantity/positions not frozen; this is a deterministic sample",
+        "status": "assumed",
+        "seed": 42
+      },
+      {
+        "id": "obstacle_02",
+        "index": 2,
+        "center_m": [
+          -1.11264,
+          -0.707732
+        ],
+        "diameter_m": 0.05,
+        "height_m": 0.1,
+        "shape": "vertical_cylinder",
+        "source": "rule says random draw, quantity/positions not frozen; this is a deterministic sample",
+        "status": "assumed",
+        "seed": 42
+      },
+      {
+        "id": "obstacle_03",
+        "index": 3,
+        "center_m": [
+          0.352228,
+          0.105612
+        ],
+        "diameter_m": 0.05,
+        "height_m": 0.1,
+        "shape": "vertical_cylinder",
+        "source": "rule says random draw, quantity/positions not frozen; this is a deterministic sample",
+        "status": "assumed",
+        "seed": 42
+      }
+    ]
+  },
+  "colors": {
+    "1": {
+      "name": "red",
+      "rgb": [
+        0.8,
+        0.08,
+        0.06
+      ],
+      "source": "正式规则第6页颜色编号：红 1",
+      "status": "rule"
+    },
+    "2": {
+      "name": "yellow",
+      "rgb": [
+        0.95,
+        0.8,
+        0.1
+      ],
+      "source": "正式规则第6页颜色编号：黄 2",
+      "status": "rule"
+    },
+    "3": {
+      "name": "blue",
+      "rgb": [
+        0.08,
+        0.2,
+        0.8
+      ],
+      "source": "正式规则第6页颜色编号：蓝 3",
+      "status": "rule"
+    },
+    "4": {
+      "name": "green",
+      "rgb": [
+        0.08,
+        0.6,
+        0.2
+      ],
+      "source": "正式规则第6页颜色编号：绿 4",
+      "status": "rule"
+    },
+    "5": {
+      "name": "black",
+      "rgb": [
+        0.02,
+        0.02,
+        0.02
+      ],
+      "source": "正式规则第6页颜色编号：黑 5",
+      "status": "rule"
+    },
+    "6": {
+      "name": "light_blue",
+      "rgb": [
+        0.35,
+        0.75,
+        0.95
+      ],
+      "source": "正式规则第6页颜色编号：浅蓝 6",
+      "status": "rule"
+    }
+  },
+  "robot": {
+    "length_m": 0.3,
+    "width_m": 0.3,
+    "height_m": 0.4,
+    "start_zone_policy": "allow",
+    "source": "正式规则第2页出发包络 300 × 300 × 400 mm",
+    "status": "rule"
+  },
+  "envelope_checks": {
+    "point": "检查单点是否在场内、禁区或站区；启停区按策略处理。",
+    "rotated_rectangle": "按机器人长宽和 yaw 生成四角完整包络，逐边 SAT 检测场外/禁区/站区；不只看中心点。",
+    "station_policy": "暂存区/粗加工区按不可行驶站区处理；机械臂作业时底盘应留在灰色通行区。",
+    "collision_policy": "build_layout_with_obstacles返回的布局检查抽样障碍柱及转盘投影；地面禁区仅为规则边界，无物理墙。单独build_layout不含抽样障碍物。"
+  },
+  "assumptions": {
+    "dwell_rule": {
+      "status": "unknown",
+      "note": "规则写明转盘停留次数和时间以现场为准；当前场景连续旋转，experimental_dwell_s 不施加。"
+    },
+    "material_ring": {
+      "status": "assumed",
+      "note": "三物料120°均布及中心圆直径200 mm由图2给出；初始相位为假设，初赛物料外形按第6页图5。"
+    },
+    "station_surface_height": {
+      "status": "assumed",
+      "note": "站区台面高度未在规则中给出；本场景用齐平视觉层，现场必须实测。"
+    },
+    "qr_board": {
+      "status": "assumed",
+      "note": "二维码板位置/尺寸为可配占位；没有二维码解码，不能声称识别成功。"
+    },
+    "obstacles": {
+      "status": "assumed",
+      "note": "抽签尚未冻结；seed/count 只用于可复现实验。"
+    }
+  },
+  "scope_notes": [
+    "This is an arena geometry and kinematic turntable validation scene.",
+    "No vehicle dynamics, mecanum contact, navigation, localisation, grasping or task strategy is implemented.",
+    "No D500 lidar model and no HWT101 model are present.",
+    "No walls were added because the rules excerpt does not specify them.",
+    "All ground markings are non-colliding thin visual layers; they do not create physical steps.",
+    "Supervisor placement is only for scene validation, not navigation evidence.",
+    "No EXTERNPROTO or network resource is used."
+  ],
+  "config_file_sha256": "713aa59728a8d9f36433c1b64195cfdc4bc4d7a6ded5ffc815050ba82dcbc879"
+}

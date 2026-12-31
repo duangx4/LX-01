@@ -1,0 +1,785 @@
+{
+  "source_file": "底盘2(1).step",
+  "fixed_geometry_groups": [
+    "chassis_decks",
+    "chassis_drives",
+    "chassis_electronics",
+    "chassis_hardware",
+    "chassis_power"
+  ],
+  "source_sha256": "ed4d7d69495475dfffab814e5dde317ef48f9149df9a9ac20a7e79e73dabff38",
+  "unit": "meter",
+  "body_origin_step_mm": [
+    143.5,
+    -83.5,
+    30.8867464
+  ],
+  "body_axis_signs": [
+    -1,
+    -1,
+    1
+  ],
+  "coordinate_system": "body coordinates at upper lift stop, yaw and reach in the original controller frame",
+  "source_occurrence_numbering": "one-based child indices in XDE, root-to-leaf; every geometric leaf belongs to exactly one group",
+  "no_faces_occurrences": [
+    "9.1",
+    "9.3",
+    "9.4",
+    "9.5",
+    "9.6.2.1",
+    "9.6.6.1",
+    "9.7",
+    "9.8",
+    "9.9",
+    "9.10",
+    "10.1",
+    "10.3",
+    "10.4",
+    "10.5",
+    "10.6.2.1",
+    "10.6.6.1",
+    "10.7",
+    "10.8",
+    "10.9",
+    "10.10",
+    "11.1",
+    "11.3",
+    "11.4",
+    "11.5",
+    "11.6.2.1",
+    "11.6.6.1",
+    "11.7",
+    "11.8",
+    "11.9",
+    "11.10",
+    "12.1",
+    "12.3",
+    "12.4",
+    "12.5",
+    "12.6.2.1",
+    "12.6.6.1",
+    "12.7",
+    "12.8",
+    "12.9",
+    "12.10",
+    "41.12",
+    "41.13",
+    "41.14",
+    "41.15",
+    "41.16",
+    "41.17",
+    "41.18",
+    "41.19",
+    "41.20",
+    "41.21",
+    "41.22",
+    "41.23",
+    "41.24",
+    "41.25",
+    "41.26",
+    "54.1.1",
+    "54.3.1",
+    "54.4.1",
+    "54.5.1",
+    "54.6.1",
+    "54.7.1",
+    "54.8.1",
+    "54.9.1",
+    "54.10.1",
+    "54.11.1",
+    "54.12.1",
+    "54.13.1",
+    "54.14.1",
+    "54.15.1",
+    "54.16.1",
+    "54.46.1",
+    "54.47.1",
+    "54.48.1",
+    "54.49.1",
+    "54.50.1",
+    "54.51.1",
+    "54.52.1",
+    "54.53.1",
+    "54.54.1",
+    "66.5.1",
+    "66.5.3",
+    "66.5.4",
+    "66.5.5",
+    "66.5.6.2.1",
+    "66.5.6.6.1",
+    "66.5.7",
+    "66.5.8",
+    "66.5.9",
+    "66.5.10",
+    "66.29.1",
+    "66.29.3",
+    "66.29.4",
+    "66.29.5"
+  ],
+  "parts": {
+    "arm_lift": {
+      "filename": "arm_lift.stl",
+      "sha256": "86f14a3c514e1204866cf9538057cbcf47e4b4b0da36c8e9c4f1185ab6e207ea",
+      "source_occurrences": [
+        "66.10",
+        "66.11",
+        "66.12",
+        "66.13",
+        "66.14",
+        "66.15",
+        "66.16",
+        "66.18",
+        "66.19.1",
+        "66.20",
+        "66.21",
+        "66.22",
+        "66.23",
+        "66.24",
+        "66.25",
+        "66.27",
+        "66.28",
+        "66.29.2",
+        "66.29.6.1.1",
+        "66.29.6.2.1",
+        "66.29.6.3.1",
+        "66.29.6.4.1.1",
+        "66.29.6.4.2.1",
+        "66.29.6.5.1.1",
+        "66.29.6.6.1",
+        "66.29.7",
+        "66.29.8",
+        "66.29.9",
+        "66.29.10",
+        "66.29.11",
+        "66.29.12"
+      ],
+      "facets": 25002,
+      "source_facets": 93456,
+      "bytes": 1250184,
+      "bbox_mm": [
+        [
+          -60.7736,
+          -125.4568,
+          275.9133
+        ],
+        [
+          38.9664,
+          0.6006,
+          339.5133
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0015,
+      "source_tessellation_volume_mm3": 113050.31,
+      "export_volume_mm3": 113030.74
+    },
+    "arm_reach": {
+      "filename": "arm_reach.stl",
+      "sha256": "703bb0aaae57ed8c9bcfb62b3d112c4ee2dfb59621f171ac318727f462294058",
+      "source_occurrences": [
+        "66.17",
+        "66.26",
+        "66.30",
+        "66.31",
+        "66.32",
+        "66.33.1",
+        "66.39",
+        "66.40",
+        "66.41",
+        "66.42",
+        "66.43",
+        "66.44",
+        "76"
+      ],
+      "facets": 6840,
+      "source_facets": 31838,
+      "bytes": 342084,
+      "bbox_mm": [
+        [
+          -68.5831,
+          -154.743,
+          262.6633
+        ],
+        [
+          13.1784,
+          151.3508,
+          330.6633
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0456,
+      "source_tessellation_volume_mm3": 81578.39,
+      "export_volume_mm3": 81088.21
+    },
+    "arm_yaw": {
+      "filename": "arm_yaw.stl",
+      "sha256": "1e576af89e2f5a92cf85db4b43aed9122c312571b1d4d29f6f3e07340d0cea50",
+      "source_occurrences": [
+        "66.1",
+        "66.2.1",
+        "66.3",
+        "66.4",
+        "66.5.2",
+        "66.5.6.1.1",
+        "66.5.6.3.1",
+        "66.5.6.4.1.1",
+        "66.5.6.5.1.1",
+        "66.5.6.5.2.1",
+        "66.5.11",
+        "66.5.12",
+        "66.6",
+        "66.7.1",
+        "66.8",
+        "66.9"
+      ],
+      "facets": 12704,
+      "source_facets": 69396,
+      "bytes": 635284,
+      "bbox_mm": [
+        [
+          -50.9614,
+          -129.9455,
+          79.1074
+        ],
+        [
+          40.571,
+          -41.934,
+          347.6633
+        ]
+      ],
+      "max_bbox_delta_mm": 0.1288,
+      "source_tessellation_volume_mm3": 207823.41,
+      "export_volume_mm3": 208071.07
+    },
+    "chassis_decks": {
+      "filename": "chassis_decks.stl",
+      "sha256": "eb45d19018cef82da208149450c2a94fe18c2fe2ab03c6df6a99ac877dd55996",
+      "source_occurrences": [
+        "17",
+        "28.1",
+        "29",
+        "40",
+        "75"
+      ],
+      "facets": 9032,
+      "source_facets": 28686,
+      "bytes": 451684,
+      "bbox_mm": [
+        [
+          -142.5,
+          -125.5,
+          5.1133
+        ],
+        [
+          143.5,
+          125.5,
+          111.1133
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "source_tessellation_volume_mm3": 294303.26,
+      "export_volume_mm3": 292901.59
+    },
+    "chassis_drives": {
+      "filename": "../lx01/chassis_drives.stl",
+      "sha256": "47bc0975b1527e5dd9923bc9f1a4bf4d50c6d4126acf0902d2d72759c1f200ed",
+      "source_occurrences": [
+        "9.2",
+        "9.11",
+        "9.12",
+        "10.2",
+        "10.11",
+        "10.12",
+        "11.2",
+        "11.11",
+        "11.12",
+        "12.2",
+        "12.11",
+        "12.12",
+        "34",
+        "41.1",
+        "41.2",
+        "41.3",
+        "41.4",
+        "41.5",
+        "41.6",
+        "41.7",
+        "41.8",
+        "41.9",
+        "41.10",
+        "41.11",
+        "55"
+      ],
+      "facets": 22519,
+      "source_facets": 329675,
+      "bytes": 1126034,
+      "bbox_mm": [
+        [
+          -130.75,
+          -113.0477,
+          -3.7715
+        ],
+        [
+          142.5,
+          105.5025,
+          80.144
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0477,
+      "source_tessellation_volume_mm3": 509408.83,
+      "export_volume_mm3": 506834.73
+    },
+    "chassis_electronics": {
+      "filename": "../lx01/chassis_electronics.stl",
+      "sha256": "a7b9167cc39847809d6e6d7a42cfb37845e17b11da487b5c4f13a6f0e5e15973",
+      "source_occurrences": [
+        "9.6.1.1",
+        "9.6.3.1",
+        "9.6.4.1.1",
+        "9.6.5.1.1",
+        "9.6.5.2.1",
+        "10.6.1.1",
+        "10.6.3.1",
+        "10.6.4.1.1",
+        "10.6.5.1.1",
+        "10.6.5.2.1",
+        "11.6.1.1",
+        "11.6.3.1",
+        "11.6.4.1.1",
+        "11.6.5.1.1",
+        "11.6.5.2.1",
+        "12.6.1.1",
+        "12.6.3.1",
+        "12.6.4.1.1",
+        "12.6.5.1.1",
+        "12.6.5.2.1",
+        "42",
+        "43.1",
+        "44",
+        "67",
+        "71.1",
+        "71.2.1",
+        "71.3.1",
+        "71.4.1",
+        "71.5.1",
+        "71.6.1",
+        "71.7.1",
+        "71.8.1"
+      ],
+      "facets": 27038,
+      "source_facets": 166130,
+      "bytes": 1351984,
+      "bbox_mm": [
+        [
+          -150.2,
+          -111.2136,
+          9.1133
+        ],
+        [
+          130.0,
+          105.7983,
+          115.3133
+        ]
+      ],
+      "max_bbox_delta_mm": 0.2136,
+      "source_tessellation_volume_mm3": 87645.78,
+      "export_volume_mm3": 87367.97
+    },
+    "chassis_hardware": {
+      "filename": "chassis_hardware.stl",
+      "sha256": "61f9c599d31ba99a660996fc381d8fed3851069b58d3782f4a0687b19b21b770",
+      "source_occurrences": [
+        "13",
+        "14",
+        "15",
+        "16",
+        "18.1",
+        "19.1",
+        "20.1",
+        "21.1",
+        "22.1",
+        "23.1",
+        "24.1",
+        "25.1",
+        "26.1",
+        "27.1",
+        "30",
+        "31",
+        "32",
+        "33",
+        "37.1",
+        "37.2",
+        "37.3",
+        "37.4",
+        "37.5",
+        "37.6",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50",
+        "51",
+        "52",
+        "53",
+        "57.1",
+        "58.1",
+        "59.1",
+        "60.1",
+        "61.1",
+        "62.1",
+        "63.1",
+        "64.1",
+        "68.1",
+        "69.1",
+        "70.1",
+        "72.1",
+        "73.1",
+        "74.1"
+      ],
+      "facets": 15478,
+      "source_facets": 25938,
+      "bytes": 773984,
+      "bbox_mm": [
+        [
+          -128.4919,
+          -127.0178,
+          9.1133
+        ],
+        [
+          139.4919,
+          120.8,
+          108.1133
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0178,
+      "source_tessellation_volume_mm3": 102888.09,
+      "export_volume_mm3": 102779.13
+    },
+    "chassis_power": {
+      "filename": "../lx01/chassis_power.stl",
+      "sha256": "e2eeb988202a1340fb279279797ffeb5bbc6b1de6a80551ebaa51cb818472ed6",
+      "source_occurrences": [
+        "38",
+        "54.2",
+        "54.17.1",
+        "54.18.1",
+        "54.19.1",
+        "54.20.1",
+        "54.21.1",
+        "54.22.1",
+        "54.23.1",
+        "54.24.1",
+        "54.25.1",
+        "54.26.1",
+        "54.27.1",
+        "54.28.1",
+        "54.29.1",
+        "54.30.1",
+        "54.31.1",
+        "54.32.1",
+        "54.33.1",
+        "54.34.1",
+        "54.35.1",
+        "54.36.1",
+        "54.37.1",
+        "54.38.1",
+        "54.39.1",
+        "54.40.1",
+        "54.41.1",
+        "54.42.1",
+        "54.43.1",
+        "54.44.1",
+        "54.45.1",
+        "54.55.1",
+        "54.56.1"
+      ],
+      "facets": 16920,
+      "source_facets": 187936,
+      "bytes": 846084,
+      "bbox_mm": [
+        [
+          -41.0,
+          48.0,
+          9.1133
+        ],
+        [
+          42.0,
+          118.2093,
+          94.7133
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "source_tessellation_volume_mm3": 316805.49,
+      "export_volume_mm3": 316523.42
+    },
+    "jaw_left": {
+      "filename": "jaw_left.stl",
+      "sha256": "d515903774f5f345fd9419f279f5b71b965831a881f9c6f2901a357e89ed223d",
+      "source_occurrences": [
+        "66.34",
+        "66.36",
+        "66.38"
+      ],
+      "facets": 2586,
+      "source_facets": 10864,
+      "bytes": 129384,
+      "bbox_mm": [
+        [
+          -44.3697,
+          121.005,
+          188.2708
+        ],
+        [
+          -6.7904,
+          171.6327,
+          306.8081
+        ]
+      ],
+      "max_bbox_delta_mm": 0.3421,
+      "source_tessellation_volume_mm3": 18547.5,
+      "export_volume_mm3": 18580.43
+    },
+    "jaw_right": {
+      "filename": "jaw_right.stl",
+      "sha256": "1a09476ea7f2b82772cc86d27e63e2890d9d9de3f272b109918ed5b0c479e91a",
+      "source_occurrences": [
+        "66.35",
+        "66.37"
+      ],
+      "facets": 2200,
+      "source_facets": 7998,
+      "bytes": 110084,
+      "bbox_mm": [
+        [
+          -10.1549,
+          117.2879,
+          188.3081
+        ],
+        [
+          27.3569,
+          167.8951,
+          306.3502
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0819,
+      "source_tessellation_volume_mm3": 17237.21,
+      "export_volume_mm3": 17251.56
+    },
+    "radar_bracket": {
+      "filename": "../lx01/radar_bracket.stl",
+      "sha256": "41f8882b9659e2e6cb64c4932945e8288d18537b3aa562e778105fd96551152d",
+      "source_occurrences": [
+        "35",
+        "36"
+      ],
+      "facets": 936,
+      "source_facets": 4028,
+      "bytes": 46884,
+      "bbox_mm": [
+        [
+          98.6293,
+          -26.3594,
+          10.1133
+        ],
+        [
+          146.5,
+          76.7475,
+          17.6133
+        ]
+      ],
+      "max_bbox_delta_mm": 0.1678,
+      "source_tessellation_volume_mm3": 11519.92,
+      "export_volume_mm3": 11485.78
+    },
+    "radar_head": {
+      "filename": "../lx01/radar_head.stl",
+      "sha256": "2d71c866a003f404dcc65529203f359ecab6331288e34ba67d8ba324d5675eb9",
+      "source_occurrences": [
+        "39"
+      ],
+      "facets": 432,
+      "source_facets": 1352,
+      "bytes": 21684,
+      "bbox_mm": [
+        [
+          98.3193,
+          -26.5339,
+          13.1133
+        ],
+        [
+          144.645,
+          27.565,
+          47.9133
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0634,
+      "source_tessellation_volume_mm3": 45139.63,
+      "export_volume_mm3": 45029.05
+    },
+    "tray": {
+      "filename": "../lx01/tray.stl",
+      "sha256": "29ac1ecb5b7acb0542f89a771fa0773eff35a90bb68580f75a576ae0c05d3302",
+      "source_occurrences": [
+        "56",
+        "65"
+      ],
+      "facets": 1588,
+      "source_facets": 6524,
+      "bytes": 79484,
+      "bbox_mm": [
+        [
+          -149.6922,
+          -81.4983,
+          74.6133
+        ],
+        [
+          -29.748,
+          81.8527,
+          92.1352
+        ]
+      ],
+      "max_bbox_delta_mm": 0.2785,
+      "source_tessellation_volume_mm3": 33529.38,
+      "export_volume_mm3": 33496.38
+    },
+    "wheel_fl": {
+      "filename": "../lx01/wheel_fl.stl",
+      "sha256": "4b9a0877dcb4cd5c3f89a1333a2caf05280aae416e4640c0da741d622939dd7b",
+      "source_occurrences": [
+        "2",
+        "5"
+      ],
+      "facets": 12340,
+      "source_facets": 48230,
+      "bytes": 617084,
+      "bbox_mm": [
+        [
+          63.3965,
+          86.5,
+          0.0097
+        ],
+        [
+          139.6035,
+          131.1511,
+          76.2168
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0267,
+      "source_tessellation_volume_mm3": 56557.69,
+      "export_volume_mm3": 56383.9
+    },
+    "wheel_fr": {
+      "filename": "../lx01/wheel_fr.stl",
+      "sha256": "2ab3cef3abd4261a9a1dd6bc8a51a993ac6914453c64ddc4858392f0a5eecbb9",
+      "source_occurrences": [
+        "1",
+        "7"
+      ],
+      "facets": 12340,
+      "source_facets": 48230,
+      "bytes": 617084,
+      "bbox_mm": [
+        [
+          63.3881,
+          -131.1511,
+          0.0014
+        ],
+        [
+          139.6119,
+          -86.5,
+          76.2251
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0267,
+      "source_tessellation_volume_mm3": 56557.69,
+      "export_volume_mm3": 56383.9
+    },
+    "wheel_rl": {
+      "filename": "../lx01/wheel_rl.stl",
+      "sha256": "8e487d7acc8e5dc87cc9431442dccfb3bf0afe39d3437a8a5c6aba8a17cbdb68",
+      "source_occurrences": [
+        "4",
+        "6"
+      ],
+      "facets": 12340,
+      "source_facets": 48230,
+      "bytes": 617084,
+      "bbox_mm": [
+        [
+          -139.6035,
+          86.5,
+          0.0097
+        ],
+        [
+          -63.3965,
+          131.1511,
+          76.2168
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0267,
+      "source_tessellation_volume_mm3": 56557.69,
+      "export_volume_mm3": 56383.9
+    },
+    "wheel_rr": {
+      "filename": "../lx01/wheel_rr.stl",
+      "sha256": "cb4744916cf10a21ec1c806c51e0fdd1f89204cdbe86aa82e88b6671c0cfd17a",
+      "source_occurrences": [
+        "3",
+        "8"
+      ],
+      "facets": 12340,
+      "source_facets": 48230,
+      "bytes": 617084,
+      "bbox_mm": [
+        [
+          -139.6119,
+          -131.1511,
+          0.0014
+        ],
+        [
+          -63.3881,
+          -86.5,
+          76.2251
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0267,
+      "source_tessellation_volume_mm3": 56557.69,
+      "export_volume_mm3": 56383.9
+    }
+  },
+  "reference_parts": {
+    "under_wheel_reference": {
+      "filename": "under_wheel_reference.stl",
+      "sha256": "de9af7781933139bc780be6e6f0377fa939d85dfce337fc6b06cc8bbdb940314",
+      "source_occurrences": [
+        "77"
+      ],
+      "facets": 12,
+      "source_facets": 12,
+      "bytes": 684,
+      "bbox_mm": [
+        [
+          -162.5154,
+          -155.9241,
+          -3.3867
+        ],
+        [
+          166.3511,
+          157.5423,
+          -0.3867
+        ]
+      ],
+      "max_bbox_delta_mm": 0.0,
+      "source_tessellation_volume_mm3": 309265.79,
+      "export_volume_mm3": 309265.79
+    }
+  },
+  "lift_limits_m": [
+    -0.148,
+    0.0
+  ],
+  "home_tcp_body_m": [
+    -0.00869315,
+    0.144543556,
+    0.193425276
+  ]
+}

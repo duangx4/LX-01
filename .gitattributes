@@ -1,0 +1,17 @@
+* text=auto
+*.ps1 text eol=crlf
+*.c text eol=lf
+*.h text eol=lf
+*.md text eol=lf
+*.ioc text eol=lf
+*.pdf binary
+*.docx binary
+*.png binary
+*.jpg binary
+*.zip binary
+*.stl binary
+*.py text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.wbt text eol=lf
+*.proto text eol=lf

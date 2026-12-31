@@ -1,0 +1,5 @@
+# Optional image perception and local QR fixture generation. Existing smoke and
+# navigation entry points keep their standard-library-only dependency boundary.
+opencv-python-headless==5.0.0.93
+qrcode==8.2
+pillow==12.0.0

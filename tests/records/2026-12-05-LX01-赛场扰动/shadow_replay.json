@@ -1,0 +1,338 @@
+{
+  "run": "20261204-220503-9e08b804",
+  "source_log": "handling_grasps.jsonl",
+  "log_sha256": "4453fc7747f00d7e962540e8e3e1e82ad601154f810ae4355877df93b5482b57",
+  "detector": "simulation/webots/mecanum/vision.py",
+  "detector_sha256": "24c0d2e73438d888e2bc54ff4708b8278234d68226cca91d4bb9c89f4f79062a",
+  "opencv": "5.0.0",
+  "numpy": "2.5.4",
+  "input_selection": "Every raw_ grab record, initial and refined views in log order.",
+  "shadow": {
+    "dark_gain": 0.35,
+    "bright_gain": 1,
+    "ramp_width_px": 30,
+    "placement": "Horizontal brightness ramp centred at archived target x, constant outside. Multiply all BGR channels and round to nearest uint8."
+  },
+  "match": "Run the same color-code detector on the full frame. Match centers satisfying x <= u <= x+w and y <= v <= y+h in the archived successful detection box, selecting the nearest to its archived center.",
+  "scope": "Directed replay of successful archived grasp frames. Reference boxes come from the original run's detector. No independent ground truth or estimate of field failure probability.",
+  "example_source": "images/b1_raw_6_observe.png",
+  "frames_tested": 12,
+  "target_hits": {
+    "original": 12,
+    "shadow": 0
+  },
+  "frames": [
+    {
+      "image": "images/b1_raw_6_observe.png",
+      "sha256": "46e8e1640705ccd1e5642ef05f3836a97386b29ef4c4eb523f0e80f05b0e522a",
+      "stage": "initial",
+      "color_code": 6,
+      "reference_center_px": [
+        393.424358974359,
+        175.0179487179487
+      ],
+      "reference_box_xywh": [
+        361,
+        160,
+        49,
+        47
+      ],
+      "matches": {
+        "original": {
+          "center_px": [
+            393.424358974359,
+            175.0179487179487
+          ],
+          "shift_px": 0
+        },
+        "shadow": null
+      }
+    },
+    {
+      "image": "images/b1_raw_6_refine.png",
+      "sha256": "e1fcf9c222f3379d9cc75238331622f7cbee80bf40c960ffe7f289cae703b2b3",
+      "stage": "refined",
+      "color_code": 6,
+      "reference_center_px": [
+        487.88461538461536,
+        155.32435897435897
+      ],
+      "reference_box_xywh": [
+        444,
+        140,
+        60,
+        50
+      ],
+      "matches": {
+        "original": {
+          "center_px": [
+            487.88461538461536,
+            155.32435897435897
+          ],
+          "shift_px": 0
+        },
+        "shadow": null
+      }
+    },
+    {
+      "image": "images/b1_raw_1_observe.png",
+      "sha256": "a5c23480ab0bbae5c7426c979f85c1d4e363d9c9989deee1e914fe8732514d0a",
+      "stage": "initial",
+      "color_code": 1,
+      "reference_center_px": [
+        486,
+        332
+      ],
+      "reference_box_xywh": [
+        442,
+        298,
+        60,
+        50
+      ],
+      "matches": {
+        "original": {
+          "center_px": [
+            486,
+            332
+          ],
+          "shift_px": 0
+        },
+        "shadow": null
+      }
+    },
+    {
+      "image": "images/b1_raw_1_refine.png",
+      "sha256": "79d18b1db50a368f77c76ebb7b91af02f7be355c6f3390e232c214239460d08e",
+      "stage": "refined",
+      "color_code": 1,
+      "reference_center_px": [
+        487.8983268983269,
+        323.78249678249676
+      ],
+      "reference_box_xywh": [
+        444,
+        290,
+        60,
+        50
+      ],
+      "matches": {
+        "original": {
+          "center_px": [
+            487.8983268983269,
+            323.78249678249676
+          ],
+          "shift_px": 0
+        },
+        "shadow": null
+      }
+    },
+    {
+      "image": "images/b1_raw_5_observe.png",
+      "sha256": "731eae55768dc802c9cf7c99b8ca6fcd0b601ab01163fcc2a784363dcf416a44",
+      "stage": "initial",
+      "color_code": 5,
+      "reference_center_px": [
+        575.6666666666666,
+        173.33333333333334
+      ],
+      "reference_box_xywh": [
+        520,
+        158,
+        72,
+        47
+      ],
+      "matches": {
+        "original": {
+          "center_px": [
+            575.6666666666666,
+            173.33333333333334
+          ],
+          "shift_px": 0
+        },
+        "shadow": null
+      }
+    },
+    {
+      "image": "images/b1_raw_5_refine.png",
+      "sha256": "67ac4bfeb95d3b02a802e72ad53f7a53567e27ec177e315f69cda2bbf5e72488",
+      "stage": "refined",
+      "color_code": 5,
+      "reference_center_px": [
+        488,
+        155.5
+      ],
+      "reference_box_xywh": [
+        444,
+        140,
+        60,
+        50
+      ],
+      "matches": {
+        "original": {
+          "center_px": [
+            488,
+            155.5
+          ],
+          "shift_px": 0
+        },
+        "shadow": null
+      }
+    },
+    {
+      "image": "images/b2_raw_1_observe.png",
+      "sha256": "4adbd2df66c65ca7cce4bf62b48ececb3fc424b2d263bef55959e8d9f5d09dfa",
+      "stage": "initial",
+      "color_code": 1,
+      "reference_center_px": [
+        491.8780487804878,
+        332.8780487804878
+      ],
+      "reference_box_xywh": [
+        447,
+        298,
+        61,
+        51
+      ],
+      "matches": {
+        "original": {
+          "center_px": [
+            491.8780487804878,
+            332.8780487804878
+          ],
+          "shift_px": 0
+        },
+        "shadow": null
+      }
+    },
+    {
+      "image": "images/b2_raw_1_refine.png",
+      "sha256": "51f3aa61c25574a479f9f7bd74c426e1e65e8cd77f8bab74cfe15611539a6b62",
+      "stage": "refined",
+      "color_code": 1,
+      "reference_center_px": [
+        487.9331619537275,
+        323.69537275064266
+      ],
+      "reference_box_xywh": [
+        444,
+        290,
+        60,
+        50
+      ],
+      "matches": {
+        "original": {
+          "center_px": [
+            487.9331619537275,
+            323.69537275064266
+          ],
+          "shift_px": 0
+        },
+        "shadow": null
+      }
+    },
+    {
+      "image": "images/b2_raw_5_observe.png",
+      "sha256": "4fa0bc5bd04b4632534edf771ce38c5151de069b123de7fe2669fe196c3c376e",
+      "stage": "initial",
+      "color_code": 5,
+      "reference_center_px": [
+        584.3333333333334,
+        175.66666666666666
+      ],
+      "reference_box_xywh": [
+        528,
+        160,
+        73,
+        47
+      ],
+      "matches": {
+        "original": {
+          "center_px": [
+            584.3333333333334,
+            175.66666666666666
+          ],
+          "shift_px": 0
+        },
+        "shadow": null
+      }
+    },
+    {
+      "image": "images/b2_raw_5_refine.png",
+      "sha256": "acd79493c5211a0f0d54988982898b4dfa110ca0d8feed17f00bac1fe72ddec9",
+      "stage": "refined",
+      "color_code": 5,
+      "reference_center_px": [
+        488,
+        155.5
+      ],
+      "reference_box_xywh": [
+        444,
+        140,
+        60,
+        50
+      ],
+      "matches": {
+        "original": {
+          "center_px": [
+            488,
+            155.5
+          ],
+          "shift_px": 0
+        },
+        "shadow": null
+      }
+    },
+    {
+      "image": "images/b2_raw_6_observe.png",
+      "sha256": "7f509d7f57239bd358cf2385c7a15c2346b12177a216dd37da90095b3d65f2bb",
+      "stage": "initial",
+      "color_code": 6,
+      "reference_center_px": [
+        402.12451861360717,
+        174.15275994865212
+      ],
+      "reference_box_xywh": [
+        369,
+        159,
+        49,
+        47
+      ],
+      "matches": {
+        "original": {
+          "center_px": [
+            402.12451861360717,
+            174.15275994865212
+          ],
+          "shift_px": 0
+        },
+        "shadow": null
+      }
+    },
+    {
+      "image": "images/b2_raw_6_refine.png",
+      "sha256": "b6af1a4c927f16d19ba09a7fbaf16d336a7f6dfa1ae36c072344dc610c590957",
+      "stage": "refined",
+      "color_code": 6,
+      "reference_center_px": [
+        487.960102960103,
+        155.35263835263837
+      ],
+      "reference_box_xywh": [
+        444,
+        140,
+        60,
+        50
+      ],
+      "matches": {
+        "original": {
+          "center_px": [
+            487.960102960103,
+            155.35263835263837
+          ],
+          "shift_px": 0
+        },
+        "shadow": null
+      }
+    }
+  ]
+}

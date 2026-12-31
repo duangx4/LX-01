@@ -1,0 +1,7 @@
+# Webots 冒烟桥接依赖（实际使用版本，非范围声明）
+#
+# 项目运行环境：.local/webots-python/Scripts/python.exe (Python 3.12.7)
+# 安装记录：mcp 1.30.0 及依赖已经安装并验证 FastMCP 可导入。
+# 该文件只固定桥接直接依赖；测试使用标准库 unittest，不需要额外包。
+
+mcp==1.30.0

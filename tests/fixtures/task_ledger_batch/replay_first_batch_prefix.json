@@ -1,0 +1,134 @@
+{
+  "replay_status": "verified",
+  "report": {
+    "task": "213+312+312+231",
+    "events": [
+      {
+        "batch": 1,
+        "material_id": 2,
+        "colour": 2,
+        "source": "raw_table",
+        "station": "tray",
+        "slot": 0,
+        "missing": [],
+        "verified_s": 1.0
+      },
+      {
+        "batch": 1,
+        "material_id": 2,
+        "colour": 2,
+        "source": "tray",
+        "station": "rough",
+        "slot": 0,
+        "target_number": 3,
+        "missing": [],
+        "verified_s": 2.0
+      },
+      {
+        "batch": 1,
+        "material_id": 2,
+        "colour": 2,
+        "source": "floor",
+        "station": "tray",
+        "slot": 0,
+        "missing": [],
+        "verified_s": 3.0
+      },
+      {
+        "batch": 1,
+        "material_id": 2,
+        "colour": 2,
+        "source": "tray",
+        "station": "staging",
+        "slot": 0,
+        "target_number": 3,
+        "missing": [],
+        "verified_s": 4.0
+      },
+      {
+        "batch": 1,
+        "material_id": 1,
+        "colour": 1,
+        "source": "raw_table",
+        "station": "tray",
+        "slot": 1,
+        "missing": [],
+        "verified_s": 5.0
+      },
+      {
+        "batch": 1,
+        "material_id": 1,
+        "colour": 1,
+        "source": "tray",
+        "station": "rough",
+        "slot": 1,
+        "target_number": 1,
+        "missing": [],
+        "verified_s": 6.0
+      },
+      {
+        "batch": 1,
+        "material_id": 1,
+        "colour": 1,
+        "source": "floor",
+        "station": "tray",
+        "slot": 1,
+        "missing": [],
+        "verified_s": 7.0
+      },
+      {
+        "batch": 1,
+        "material_id": 1,
+        "colour": 1,
+        "source": "tray",
+        "station": "staging",
+        "slot": 1,
+        "target_number": 1,
+        "missing": [],
+        "verified_s": 8.0
+      },
+      {
+        "batch": 1,
+        "material_id": 3,
+        "colour": 3,
+        "source": "raw_table",
+        "station": "tray",
+        "slot": 2,
+        "missing": [],
+        "verified_s": 9.0
+      },
+      {
+        "batch": 1,
+        "material_id": 3,
+        "colour": 3,
+        "source": "tray",
+        "station": "rough",
+        "slot": 2,
+        "target_number": 2,
+        "missing": [],
+        "verified_s": 10.0
+      },
+      {
+        "batch": 1,
+        "material_id": 3,
+        "colour": 3,
+        "source": "floor",
+        "station": "tray",
+        "slot": 2,
+        "missing": [],
+        "verified_s": 11.0
+      },
+      {
+        "batch": 1,
+        "material_id": 3,
+        "colour": 3,
+        "source": "tray",
+        "station": "staging",
+        "slot": 2,
+        "target_number": 2,
+        "missing": [],
+        "verified_s": 12.0
+      }
+    ]
+  }
+}

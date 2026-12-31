@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>麦轮搬运控制</title>
+<style>
+*{box-sizing:border-box}body{font:14px system-ui,sans-serif;background:#f3f5f8;color:#18283b;margin:0;padding:20px;max-width:640px}h1{font-size:22px;margin:0 0 6px}.muted{color:#65758a;line-height:1.6}section{background:white;border:1px solid #dce3eb;border-radius:12px;padding:16px;margin-top:16px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}label{font-weight:600}select,button{font:inherit;border-radius:8px;border:1px solid #b9c7d8;padding:11px 14px;background:white;color:#18283b}select{flex:1}button{cursor:pointer}button:active{filter:brightness(.92)}button:disabled{opacity:.4;cursor:default}#start{background:#155ac0;color:white;border-color:#155ac0;flex:1}#stop{background:#b82738;color:white;border-color:#b82738;flex:1}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid button{padding:14px 4px}h2{font-size:15px;margin:0 0 12px}#phase{font-size:20px;font-weight:650;margin:8px 0}#result{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}pre{font:12px/1.7 ui-monospace,monospace;white-space:pre-wrap;margin:8px 0 0}#ack{min-height:22px}#connection{font-size:12px;color:#65758a}
+</style>
+<style>
+#qr-image{display:block;width:100%;max-height:280px;object-fit:contain;background:#edf2f7;border:1px solid #dce3eb;border-radius:8px;margin-top:12px}#qr-image[hidden]{display:none}#qr-result{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}#qr-state{font-weight:600}
+</style>
+<h1>麦轮搬运控制</h1>
+<div id="connection" role="status">等待仿真连接…</div>
+<section>
+<div class="row"><label for="mode">运行模式</label><select id="mode" disabled><option value="manual">手动</option><option value="auto">自动搬运</option></select></div>
+<p class="muted">每次开始恢复初始场景，重新执行搬运任务。停止会终止本轮；再次开始会新建一轮。</p>
+<div class="row"><button id="start" disabled>开始任务</button><button id="stop" disabled>停止</button></div>
+<p id="ack" role="status"></p>
+</section>
+<section aria-live="polite"><h2>任务状态 <span id="attempt"></span></h2><div id="phase">待机</div><div id="result">尚未运行任务</div></section>
+<section><h2>二维码扫码画面</h2><div id="qr-state" role="status">尚未扫码</div><div id="qr-result">开始自动任务后，车辆前往读码区读取任务码。</div><img id="qr-image" alt="车载前相机成功解码时的原始图像" hidden><p class="muted">3D码板是场地右侧外的 QR_PLACEHOLDER，单面朝向场内。本区保留本轮成功解码时的相机画面，下一轮开始时清空；不是预先显示场景任务码。</p></section>
+<section><h2>手动点动</h2><div class="grid">
+<button data-key="Q" disabled>左转 ↶</button><button data-key="W" disabled>前进 ↑</button><button data-key="E" disabled>右转 ↷</button>
+<button data-key="A" disabled>左移 ←</button><button data-key="STOP" disabled>停车</button><button data-key="D" disabled>右移 →</button>
+<span></span><button data-key="S" disabled>后退 ↓</button><span></span>
+</div><p class="muted">点击点动 0.5 秒。3D 视图内保留 W/S、A/D、Q/E，空格停止；自动运行时空格也可终止任务。</p><pre id="status">等待状态…</pre></section>
+<p class="muted">理想运动学与理想抓取仿真；导航按启动配置使用规则地图或雷达观测。尺寸与速度为假设值，不代表实车性能。</p>
+<script type="module" src="mecanum_control.js"></script>
+</html>

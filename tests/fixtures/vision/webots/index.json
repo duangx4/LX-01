@@ -1,0 +1,68 @@
+{
+  "qr": [
+    {
+      "image": "qr_00.png",
+      "text": "213+312+312+231"
+    },
+    {
+      "image": "qr_01.png",
+      "text": "213+312+312+231"
+    }
+  ],
+  "blocks": [
+    {
+      "image": "wrist_2.png",
+      "colour": 2,
+      "expected_cap_radius_px": 45.17945639043111,
+      "pixel": [
+        590.7546234130859,
+        282.1468200683594
+      ]
+    },
+    {
+      "image": "wrist_1.png",
+      "colour": 1,
+      "expected_cap_radius_px": 45.17945639088488,
+      "pixel": [
+        98.65508270263672,
+        105.53343963623047
+      ]
+    },
+    {
+      "image": "wrist_3.png",
+      "colour": 3,
+      "expected_cap_radius_px": 45.17945639042534,
+      "pixel": [
+        589.0831451416016,
+        268.26966094970703
+      ]
+    },
+    {
+      "image": "wrist_9.png",
+      "colour": 3,
+      "expected_cap_radius_px": 45.17945639043111,
+      "pixel": [
+        90.19783401489258,
+        300.70752716064453
+      ]
+    },
+    {
+      "image": "wrist_7.png",
+      "colour": 1,
+      "expected_cap_radius_px": 45.179456390884646,
+      "pixel": [
+        93.5937614440918,
+        109.14291763305664
+      ]
+    },
+    {
+      "image": "wrist_8.png",
+      "colour": 2,
+      "expected_cap_radius_px": 45.179456390423915,
+      "pixel": [
+        92.85133361816406,
+        108.24628448486328
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lx01-pi"
+dynamic = ["version"]
+description = "LX01 Raspberry Pi competition task, perception, navigation and drive link"
+requires-python = ">=3.10"
+readme = "README.md"
+
+[project.optional-dependencies]
+vision = ["numpy>=1.24", "opencv-python-headless>=4.8"]
+uart = ["pyserial>=3.5"]
+
+[project.scripts]
+lx01-pi = "raspberry_pi.__main__:main"
+
+[tool.setuptools]
+packages = ["raspberry_pi"]
+package-dir = {raspberry_pi = "."}
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = {attr = "raspberry_pi.__version__"}

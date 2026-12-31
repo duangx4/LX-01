@@ -1,0 +1,29 @@
+{
+  "schema": "car_mecanum/v1",
+  "status": "assumed_not_measured",
+  "source": "Simulation starting values; no actual chassis measurements supplied.",
+  "frame": "body +x forward, +y left, +z up; positive yaw counter-clockwise",
+  "wheel_order": ["fl", "fr", "rl", "rr"],
+  "roller_layout": "X; inverse matrix rows [1,-1,-k], [1,1,k], [1,1,-k], [1,-1,k]",
+  "params": {
+    "length_m": 0.28,
+    "width_m": 0.26,
+    "height_m": 0.12,
+    "wheel_radius_m": 0.04,
+    "wheel_width_m": 0.04,
+    "wheelbase_m": 0.20,
+    "track_m": 0.22,
+    "max_wheel_rad_s": 20.0,
+    "wheel_acceleration_rad_s2": 50.0,
+    "max_linear_m_s": 0.20,
+    "max_yaw_rad_s": 1.0
+  },
+  "acceptance": {
+    "position_tolerance_m": 0.01,
+    "yaw_tolerance_rad": 0.02,
+    "stop_drift_tolerance_m": 0.001,
+    "stop_yaw_tolerance_rad": 0.005
+  },
+  "gui_start_pose": [1.05, -1.05, 1.5707963267948966],
+  "scope": "Measured joint angles drive ideal SE(2) integration through a Supervisor; no roller contact, slip, physical odometry accuracy or hardware validation."
+}

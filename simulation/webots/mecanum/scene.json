@@ -1,0 +1,513 @@
+{
+  "schema": "car_mecanum_scene/v1",
+  "robot": {
+    "schema": "car_mecanum/v1",
+    "status": "assumed_not_measured",
+    "source": "Simulation starting values; no actual chassis measurements supplied.",
+    "frame": "body +x forward, +y left, +z up; positive yaw counter-clockwise",
+    "wheel_order": [
+      "fl",
+      "fr",
+      "rl",
+      "rr"
+    ],
+    "roller_layout": "X; inverse matrix rows [1,-1,-k], [1,1,k], [1,1,-k], [1,-1,k]",
+    "params": {
+      "length_m": 0.28,
+      "width_m": 0.26,
+      "height_m": 0.12,
+      "wheel_radius_m": 0.04,
+      "wheel_width_m": 0.04,
+      "wheelbase_m": 0.2,
+      "track_m": 0.22,
+      "max_wheel_rad_s": 20.0,
+      "wheel_acceleration_rad_s2": 50.0,
+      "max_linear_m_s": 0.2,
+      "max_yaw_rad_s": 1.0
+    },
+    "acceptance": {
+      "position_tolerance_m": 0.01,
+      "yaw_tolerance_rad": 0.02,
+      "stop_drift_tolerance_m": 0.001,
+      "stop_yaw_tolerance_rad": 0.005
+    },
+    "gui_start_pose": [
+      1.05,
+      -1.05,
+      1.5707963267948966
+    ],
+    "scope": "Measured joint angles drive ideal SE(2) integration through a Supervisor; no roller contact, slip, physical odometry accuracy or hardware validation."
+  },
+  "arena": {
+    "schema": "car_arena_config/v1",
+    "name": "2027_smart_handling_arena",
+    "metadata": {
+      "created": "2026-10-27",
+      "description": "Parameterised standard-library arena for the 2027 intelligent handling Webots scene.",
+      "coordinate_system": "ENU: origin at arena centre, +x east, +y north, +z up; distances in metres unless a parameter unit says otherwise.",
+      "layout_source": "图1（正式规则第3-5页）的几何关系；区域坐标为 derived_layout，不是官方给出的固定坐标。",
+      "layout_notes": [
+        "灰色通行区域 = 整个 2.4 m 场地减去四块淡黄色禁行块，包含中央十字车道和外围一圈；不能只把中央十字当作可通行区。",
+        "启停区位于右侧上、下角，默认允许机器人包络进入；检测支持 allow / deny / require_contained 三种策略。",
+        "暂存区和粗加工区按不可行驶的站区处理；机械臂可在底盘保持在灰色区域时越过站区作业。",
+        "图1的75-85 mm是转盘南缘伸入场地的深度；默认80 mm，转盘中心y=1.270 m，中心x允许±0.1 m。",
+        "三物料120°均布，中心圆直径200 mm由图2给出；初始相位、停留待定，初赛物料外形见第6页图5。",
+        "不添加无规则依据的围墙；所有地面标记都是无碰撞的薄视觉层，不形成物理台阶。",
+        "二维码板是明确命名的视觉占位板，控制器不解码，也不在任何结果中声称解码成功。"
+      ],
+      "disclaimer": "This scene validates arena geometry and a kinematic turntable only. It is not a vehicle-dynamics, navigation, grasping, D500, HWT101 or SLDASM implementation."
+    },
+    "rule_source": {
+      "title": "02-2027年第十届 智能+工程创新赛道竞赛命题与运行",
+      "path": "参考资料/赛事规则/2027最新规则_用户提供_2026-10-16/02-2027年第十届 智能+工程创新赛道竞赛命题与运行.pdf",
+      "pages": "3-6（图1-图5、表2-表3）",
+      "sha256": "d7d42f4a05d06b8a4878aca7ca22af614bbfb0a7afb16e2deb67e79e2ea27a05",
+      "size_bytes": 647037
+    },
+    "params": {
+      "field_size_m": {
+        "value": 2.4,
+        "unit": "m",
+        "source": "正式规则第3页：2400 mm × 2400 mm",
+        "status": "rule",
+        "note": "正方形场地边长。"
+      },
+      "corridor_width_m": {
+        "value": 0.4,
+        "unit": "m",
+        "source": "正式规则第3页：中间十字灰色车道宽 400 mm",
+        "status": "rule",
+        "note": "中央横纵车道宽度。"
+      },
+      "forbidden_block_size_m": {
+        "value": 0.45,
+        "unit": "m",
+        "source": "正式规则第3页：中间对称淡黄色区域 450 mm × 450 mm",
+        "status": "rule",
+        "note": "四块禁行块的边长。"
+      },
+      "start_zone_size_m": {
+        "value": 0.3,
+        "unit": "m",
+        "source": "正式规则第3页：启停区 300 mm × 300 mm",
+        "status": "rule",
+        "note": "右上、右下两个启停区的边长。"
+      },
+      "raw_material_disc_diameter_m": {
+        "value": 0.3,
+        "unit": "m",
+        "source": "正式规则第4页表2：原料区为直径 300 mm 的圆盘",
+        "status": "rule",
+        "note": "转盘顶面直径。"
+      },
+      "raw_material_height_m": {
+        "value": 0.09,
+        "unit": "m",
+        "source": "正式规则第4页表2：总高度 80-100 mm；默认值 90 mm 为本项目选择",
+        "status": "rule",
+        "note": "总高度，合法输入范围 0.08-0.10 m。"
+      },
+      "turntable_period_s": {
+        "value": 8.0,
+        "unit": "s",
+        "source": "正式规则第4页：转速 6-10 秒/圈；默认 8 秒为本项目选择",
+        "status": "rule",
+        "note": "连续旋转一圈的时间，合法输入范围 6-10 s。"
+      },
+      "station_long_m": {
+        "value": 0.58,
+        "unit": "m",
+        "source": "正式规则第3-4页：暂存区、粗加工区 580 mm × 150 mm",
+        "status": "rule",
+        "note": "站区长边。"
+      },
+      "station_short_m": {
+        "value": 0.15,
+        "unit": "m",
+        "source": "正式规则第3-4页：暂存区、粗加工区 580 mm × 150 mm",
+        "status": "rule",
+        "note": "站区短边。"
+      },
+      "obstacle_diameter_m": {
+        "value": 0.05,
+        "unit": "m",
+        "source": "正式规则第3页：黑色模拟障碍物 φ50 mm × 100 mm",
+        "status": "rule",
+        "note": "障碍柱直径。"
+      },
+      "obstacle_height_m": {
+        "value": 0.1,
+        "unit": "m",
+        "source": "正式规则第3页：黑色模拟障碍物 φ50 mm × 100 mm",
+        "status": "rule",
+        "note": "障碍柱高度。"
+      },
+      "material_size_m": {
+        "value": 0.06,
+        "unit": "m",
+        "source": "正式规则第6页图5，初赛物料总高60 mm",
+        "status": "rule",
+        "note": "底部直径50 mm、顶部直径30 mm，两端圆柱段各高8 mm，中间圆台高44 mm。"
+      },
+      "material_ring_radius_m": {
+        "value": 0.1,
+        "unit": "m",
+        "source": "正式规则第4页图2：三物料中心所在圆直径200 mm，半径100 mm",
+        "status": "rule",
+        "note": "物料中心到转盘中心的距离。"
+      },
+      "material_initial_phase_deg": {
+        "value": -90.0,
+        "unit": "deg",
+        "source": "规则未规定初始相位；选择一个物料朝向场地的可视初始位置",
+        "status": "assumed",
+        "note": "转盘局部坐标中的第一个物料角度。"
+      },
+      "forbidden_block_center_abs_m": {
+        "value": 0.425,
+        "unit": "m",
+        "source": "由图1几何关系推导：内边 = 车道半宽 0.2 m，中心 = 0.2 + 0.225 m",
+        "status": "derived_layout",
+        "note": "四块禁行块中心坐标的绝对值，符号由象限决定。"
+      },
+      "start_zone_center_x_m": {
+        "value": 1.05,
+        "unit": "m",
+        "source": "由图1几何关系推导：场地半宽 1.2 m - 启停区半宽 0.15 m",
+        "status": "derived_layout",
+        "note": "右上、右下启停区中心 x。"
+      },
+      "start_zone_center_abs_y_m": {
+        "value": 1.05,
+        "unit": "m",
+        "source": "由图1几何关系推导：场地半宽 1.2 m - 启停区半宽 0.15 m",
+        "status": "derived_layout",
+        "note": "右上/右下启停区中心 y 的绝对值。"
+      },
+      "staging_center_x_m": {
+        "value": -1.125,
+        "unit": "m",
+        "source": "由图1几何关系推导：西缘 -1.2 m + 短边半宽 0.075 m",
+        "status": "derived_layout",
+        "note": "暂存区中心 x。"
+      },
+      "staging_center_y_m": {
+        "value": 0.0,
+        "unit": "m",
+        "source": "由图1几何关系推导：暂存区沿西侧中点布置",
+        "status": "derived_layout",
+        "note": "暂存区中心 y。"
+      },
+      "roughing_center_x_m": {
+        "value": 0.0,
+        "unit": "m",
+        "source": "由图1几何关系推导：粗加工区沿南侧中点布置",
+        "status": "derived_layout",
+        "note": "粗加工区中心 x。"
+      },
+      "roughing_center_y_m": {
+        "value": -1.125,
+        "unit": "m",
+        "source": "由图1几何关系推导：南缘 -1.2 m + 短边半宽 0.075 m",
+        "status": "derived_layout",
+        "note": "粗加工区中心 y。"
+      },
+      "placement_spacing_m": {
+        "value": 0.15,
+        "unit": "m",
+        "source": "第5页图3：两端放置中心相距300 mm，三中心等距，得到相邻150 mm",
+        "status": "derived_layout",
+        "note": "站区内三个放置中心沿长边的间距。"
+      },
+      "placement_marker_radius_m": {
+        "value": 0.035,
+        "unit": "m",
+        "source": "规则只给放置圆位置关系，未给本项目占位半径",
+        "status": "assumed",
+        "note": "只影响视觉标记，不改变放置中心间距。"
+      },
+      "station_surface_height_m": {
+        "value": 0.0,
+        "unit": "m",
+        "source": "规则未给暂存区/粗加工区台面高度",
+        "status": "assumed",
+        "note": "按与地面齐平处理；真实台面高度必须现场测量，视觉层不抬升、不形成台阶。"
+      },
+      "raw_material_center_x_m": {
+        "value": 0.0,
+        "unit": "m",
+        "source": "图1：转盘中心距东缘1100-1300 mm，默认中点",
+        "status": "derived_layout",
+        "note": "默认0 m，允许-0.1..0.1 m。"
+      },
+      "raw_material_center_y_m": {
+        "value": 1.27,
+        "unit": "m",
+        "source": "图1：转盘南缘伸入场地75-85 mm；默认80 mm，中心y=1.2+0.15-0.08",
+        "status": "derived_layout",
+        "note": "默认1.270 m；直径300 mm时中心合法范围1.265..1.275 m。"
+      },
+      "qr_board_center_x_m": {
+        "value": 1.35,
+        "unit": "m",
+        "source": "需求：二维码板在东侧中点附近，位置可配；整块板放在东缘外",
+        "status": "assumed",
+        "note": "只作为视觉占位板，不是可解码二维码。"
+      },
+      "qr_board_center_y_m": {
+        "value": 0.0,
+        "unit": "m",
+        "source": "需求：东侧中点附近",
+        "status": "derived_layout",
+        "note": "二维码板中心 y。"
+      },
+      "qr_board_center_z_m": {
+        "value": 0.3,
+        "unit": "m",
+        "source": "需求未给高度，取便于斜视相机看到的占位高度",
+        "status": "assumed",
+        "note": "占位板中心高度。"
+      },
+      "qr_board_width_m": {
+        "value": 0.28,
+        "unit": "m",
+        "source": "需求未给板尺寸；按 A4 级别占位",
+        "status": "assumed",
+        "note": "占位板宽度（沿 y）。"
+      },
+      "qr_board_height_m": {
+        "value": 0.28,
+        "unit": "m",
+        "source": "需求未给板尺寸；按 A4 级别占位",
+        "status": "assumed",
+        "note": "占位板高度（沿 z）。"
+      },
+      "qr_board_thickness_m": {
+        "value": 0.01,
+        "unit": "m",
+        "source": "机械占位厚度",
+        "status": "assumed",
+        "note": "占位板厚度（沿 x）。"
+      },
+      "obstacle_min_clearance_m": {
+        "value": 0.01,
+        "unit": "m",
+        "source": "规则未给障碍物之间最小净距；本项目抽样约束",
+        "status": "assumed",
+        "note": "障碍柱外表面之间的额外净距。"
+      },
+      "marking_lift_m": {
+        "value": 0.0002,
+        "unit": "m",
+        "source": "视觉铺层防 z-fighting 的微小偏移；无规则依据",
+        "status": "assumed",
+        "note": "所有标记不参与碰撞，不形成物理台阶。"
+      },
+      "marking_thickness_m": {
+        "value": 0.0004,
+        "unit": "m",
+        "source": "视觉铺层厚度；无规则依据",
+        "status": "assumed",
+        "note": "所有标记不参与碰撞。"
+      },
+      "robot_length_m": {
+        "value": 0.28,
+        "unit": "m",
+        "source": "正式规则第2页：出发投影不大于 300 mm × 300 mm",
+        "status": "rule",
+        "note": "包络检测的局部 x 向长度。"
+      },
+      "robot_width_m": {
+        "value": 0.26,
+        "unit": "m",
+        "source": "正式规则第2页：出发投影不大于 300 mm × 300 mm",
+        "status": "rule",
+        "note": "包络检测的局部 y 向宽度。"
+      },
+      "robot_height_m": {
+        "value": 0.12,
+        "unit": "m",
+        "source": "正式规则第2页：高度不超过 400 mm",
+        "status": "rule",
+        "note": "只记录，不参与二维包络判断。"
+      },
+      "basic_time_step_ms": {
+        "value": 32,
+        "unit": "ms",
+        "source": "Webots 场景时间步；沿用现有冒烟场景",
+        "status": "assumed",
+        "note": "整数毫秒。"
+      },
+      "loop_steps": {
+        "value": 160,
+        "unit": "steps",
+        "source": "本项目有界Supervisor运行预算",
+        "status": "assumed",
+        "note": "32 ms × 160 = 5.12 s 仿真时间。"
+      },
+      "camera_top_height_m": {
+        "value": 3.5,
+        "unit": "m",
+        "source": "顶视相机占位高度",
+        "status": "assumed",
+        "note": "视野覆盖 2.4 m 场地及北侧转盘。"
+      },
+      "camera_oblique_x_m": {
+        "value": 2.7,
+        "unit": "m",
+        "source": "斜视相机占位位置",
+        "status": "assumed",
+        "note": "东南上方。"
+      },
+      "camera_oblique_y_m": {
+        "value": -2.7,
+        "unit": "m",
+        "source": "斜视相机占位位置",
+        "status": "assumed",
+        "note": "东南上方。"
+      },
+      "camera_oblique_z_m": {
+        "value": 2.3,
+        "unit": "m",
+        "source": "斜视相机占位高度",
+        "status": "assumed",
+        "note": "俯角约 40°。"
+      },
+      "camera_resolution_px": {
+        "value": 640,
+        "unit": "px",
+        "source": "PNG 输出分辨率",
+        "status": "assumed",
+        "note": "正方形图像，整数像素。"
+      },
+      "camera_fov_rad": {
+        "value": 0.9,
+        "unit": "rad",
+        "source": "相机视场角占位",
+        "status": "assumed",
+        "note": "两路相机共用。"
+      },
+      "camera_near_m": {
+        "value": 0.05,
+        "unit": "m",
+        "source": "相机近裁剪面",
+        "status": "assumed",
+        "note": "顶视相机在 3 m 高度。"
+      },
+      "camera_far_m": {
+        "value": 8.0,
+        "unit": "m",
+        "source": "相机远裁剪面",
+        "status": "assumed",
+        "note": "覆盖场地及转盘。"
+      },
+      "experimental_dwell_s": {
+        "value": 1.0,
+        "unit": "s",
+        "source": "规则只写停留以现场为准，未冻结；本值为实验占位",
+        "status": "assumed",
+        "note": "当前连续旋转场景不施加停留；保留配置和 unknown 标记。"
+      }
+    },
+    "scenario": {
+      "seed": 20271016,
+      "obstacle_count": 4,
+      "source": "规则：障碍物数量和位置随机抽签，现场未冻结；本 seed/count 只用于可复现场景生成",
+      "status": "assumed",
+      "note": "相同 seed 和 count 生成相同障碍布局；不同 seed 用于差异测试。"
+    },
+    "robot": {
+      "start_zone_policy": "allow",
+      "note": "start_zone_policy 可选 allow / deny / require_contained；默认允许包络进入启停区。"
+    },
+    "simulation": {
+      "controller": "arena_supervisor",
+      "world": "car_arena.wbt",
+      "run_root": "logs/webots-arena",
+      "timeout_s": 180.0,
+      "notes": [
+        "独立入口，不修改现有 smoke 世界或 MCP 白名单。",
+        "Supervisor 只做场景检查和转盘运动学；不是导航控制器。",
+        "无围墙、无网络 EXTERNPROTO。"
+      ]
+    },
+    "colors": {
+      "1": {
+        "name": "red",
+        "rgb": [
+          0.8,
+          0.08,
+          0.06
+        ],
+        "source": "正式规则第6页颜色编号：红 1",
+        "status": "rule"
+      },
+      "2": {
+        "name": "yellow",
+        "rgb": [
+          0.95,
+          0.8,
+          0.1
+        ],
+        "source": "正式规则第6页颜色编号：黄 2",
+        "status": "rule"
+      },
+      "3": {
+        "name": "blue",
+        "rgb": [
+          0.08,
+          0.2,
+          0.8
+        ],
+        "source": "正式规则第6页颜色编号：蓝 3",
+        "status": "rule"
+      },
+      "4": {
+        "name": "green",
+        "rgb": [
+          0.08,
+          0.6,
+          0.2
+        ],
+        "source": "正式规则第6页颜色编号：绿 4",
+        "status": "rule"
+      },
+      "5": {
+        "name": "black",
+        "rgb": [
+          0.02,
+          0.02,
+          0.02
+        ],
+        "source": "正式规则第6页颜色编号：黑 5",
+        "status": "rule"
+      },
+      "6": {
+        "name": "light_blue",
+        "rgb": [
+          0.35,
+          0.75,
+          0.95
+        ],
+        "source": "正式规则第6页颜色编号：浅蓝 6",
+        "status": "rule"
+      }
+    }
+  },
+  "obstacle_fixture": "fixed acceptance obstacle at (0.85,0.85), not random competition draw",
+  "model": "encoder-driven ideal planar kinematics; collision guard, no contact dynamics",
+  "robot_model_revision": "kinematic-mounted-rollers-lidar-imu-v4",
+  "navigation_lidar": {
+    "translation_m": [
+      0.155,
+      0.0,
+      0.09
+    ],
+    "horizontal_resolution": 720,
+    "max_range_m": 2.5,
+    "scope": "generic simulated lidar, no D500 calibration"
+  },
+  "navigation_imu": {
+    "scope": "generic ideal heading, no HWT101 calibration"
+  }
+}
